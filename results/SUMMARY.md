@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 17:25 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 17:27 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -8,42 +8,8 @@ Updated 2026-12-17 17:25 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 | Few-demo SFT (before RL) | not run yet |
 | Few-demo SFT + noise-steering RL | not run yet |
 
-Pipeline paused: sft failed: lerobot-train exited 1:
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 177, in decode_dataclass
-    instance = origin(**init_args)
-  File "<string>", line 11, in __init__
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py", line 369, in __post_init__
-    raise ValueError(
-        f"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}."
-    )
-ValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "<frozen runpy>", line 203, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 1070, in <module>
-    main()
-    ~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 1066, in main
-    train()
-    ~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py", line 465, in wrapper_inner
-    cfg = draccus.parse(
-        config_class=argtype,
-        config_path=config_path_cli or config_path,
-        args=cli_args,
-    )
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 220, in parse
-    return parser.parse_args(args)
-           ~~~~~~~~~~~~~~~~~^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 108, in 
-
 ## Pipeline log
 
-- 2026-12-17 13:47 UTC: Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t2, up to 1.4 h).
 - 2026-12-17 13:57 UTC: Finished smoke: {"success_rate": 0.5, "per_task": {"libero_object/0": {"n": 2, "successes": 1, "episodes": [{"seed": 100000, "success": false}, {"seed": 100001, "success": true}]}}}
 - 2026-12-17 14:01 UTC: Run 2 queued: baseline, sft, eval_sft, dsrl, final_eval.
 - 2026-12-17 14:01 UTC: Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h).
@@ -153,3 +119,4 @@ Traceback (most recent call last):
     return parser.parse_args(args)
            ~~~~~~~~~~~~~~~~~^^^^^^
   File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 108, in 
+- 2026-12-17 17:27 UTC: Resumed.
