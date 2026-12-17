@@ -1,7 +1,7 @@
 {
   "run": 2,
-  "paused": false,
-  "pause_reason": "",
+  "paused": true,
+  "pause_reason": "sft failed: lerobot-train exited 1:\n            'optimizer_weight_decay': 1e-10,\n            'output_features': {'action': {'shape': [6],\n                                           'type': <FeatureType.ACTION: 'ACTION'>}},\n            'pad_language_to': 'max_length',\n            'prefix_length': 0,\n            'pretrained_path': 'lerobot/smolvla_base',\n            'pretrained_revision': None,\n            'private': None,\n            'push_to_hub': False,\n            'repo_id': None,\n            'resize_imgs_with_padding': [512, 512],\n            'rtc_config': None,\n            'scheduler_decay_lr': 2.5e-06,\n            'scheduler_decay_steps': 30000,\n            'scheduler_warmup_steps': 1000,\n            'self_attn_every_n_layers': 2,\n            'tags': None,\n            'tokenizer_max_length': 48,\n            'train_expert_only': True,\n            'train_state_proj': True,\n            'trust_remote_code': False,\n            'type': 'smolvla',\n            'use_amp': False,\n            'use_cache': True,\n            'use_delta_joint_actions_aloha': False,\n            'use_peft': False,\n            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},\n 'prefetch_factor': 4,\n 'rename_map': {'observation.images.image': 'observation.images.camera1',\n                'observation.images.image2': 'observation.images.camera2'},\n 'resume': False,\n 'reward_model': None,\n 'sample_weighting': None,\n 'save_checkpoint': True,\n 'save_checkpoint_to_hub': False,\n 'save_freq': 1000,\n 'schedule",
   "queue": [
     "eval_sft",
     "dsrl",
@@ -14,7 +14,12 @@
     "kernel": "unichron/vla-rl-r2-sft-s0-t1",
     "sources": [],
     "pushed_at": 1797526579.9865327,
-    "budget_hours": 11.0
+    "budget_hours": 11.0,
+    "on_resume": {
+      "segment": 0,
+      "retry": 2,
+      "prev": null
+    }
   },
   "done": {
     "smoke": {
@@ -111,6 +116,10 @@
     {
       "t": "2026-12-17 16:56 UTC",
       "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t1, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-17 16:58 UTC",
+      "msg": "sft failed: lerobot-train exited 1:\n            'optimizer_weight_decay': 1e-10,\n            'output_features': {'action': {'shape': [6],\n                                           'type': <FeatureType.ACTION: 'ACTION'>}},\n            'pad_language_to': 'max_length',\n            'prefix_length': 0,\n            'pretrained_path': 'lerobot/smolvla_base',\n            'pretrained_revision': None,\n            'private': None,\n            'push_to_hub': False,\n            'repo_id': None,\n            'resize_imgs_with_padding': [512, 512],\n            'rtc_config': None,\n            'scheduler_decay_lr': 2.5e-06,\n            'scheduler_decay_steps': 30000,\n            'scheduler_warmup_steps': 1000,\n            'self_attn_every_n_layers': 2,\n            'tags': None,\n            'tokenizer_max_length': 48,\n            'train_expert_only': True,\n            'train_state_proj': True,\n            'trust_remote_code': False,\n            'type': 'smolvla',\n            'use_amp': False,\n            'use_cache': True,\n            'use_delta_joint_actions_aloha': False,\n            'use_peft': False,\n            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},\n 'prefetch_factor': 4,\n 'rename_map': {'observation.images.image': 'observation.images.camera1',\n                'observation.images.image2': 'observation.images.camera2'},\n 'resume': False,\n 'reward_model': None,\n 'sample_weighting': None,\n 'save_checkpoint': True,\n 'save_checkpoint_to_hub': False,\n 'save_freq': 1000,\n 'schedule"
     }
   ]
 }
