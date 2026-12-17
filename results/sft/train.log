@@ -1,312 +1,15 @@
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-INFO 2026-12-17 17:04:21 ot_train.py:558 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
-                 'compile': {'backend': 'inductor',
-                             'enabled': False,
-                             'mode': None,
-                             'regional': True},
-                 'ddp': {'find_unused_parameters': True,
-                         'gradient_as_bucket_view': False,
-                         'static_graph': False},
-                 'fsdp': {'cpu_offload': False,
-                          'ignored_modules': None,
-                          'min_num_params': None,
-                          'mixed_precision_policy': {'cast_forward_inputs': True,
-                                                     'output_dtype': None,
-                                                     'param_dtype': None,
-                                                     'reduce_dtype': None},
-                          'reshard_after_forward': True,
-                          'wrap_modules': None},
-                 'grad_scaler': {'backoff_factor': 0.5,
-                                 'growth_factor': 2.0,
-                                 'growth_interval': 2000,
-                                 'init_scale': 65536.0},
-                 'gradient_accumulation': {'steps': 1,
-                                           'sync_each_batch': False},
-                 'init_process_group': {'backend': 'nccl',
-                                        'init_method': None,
-                                        'timeout': None},
-                 'mixed_precision': 'fp16'},
- 'batch_size': 16,
- 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
- 'checkpoint_path': None,
- 'cudnn_deterministic': False,
- 'dataloader_multiprocessing_context': 'spawn',
- 'dataset': {'depth_output_unit': 'mm',
-             'episodes': [813,
-                          815,
-                          822,
-                          823,
-                          828,
-                          834,
-                          837,
-                          851,
-                          856,
-                          864,
-                          867,
-                          900,
-                          908,
-                          909,
-                          914,
-                          920,
-                          938,
-                          949,
-                          957,
-                          1001,
-                          1007,
-                          1019,
-                          1033,
-                          1051,
-                          1053,
-                          1057,
-                          1060,
-                          1066,
-                          1074,
-                          1076,
-                          1082,
-                          1101,
-                          1118,
-                          1125,
-                          1135,
-                          1139,
-                          1153,
-                          1156,
-                          1159,
-                          1166,
-                          1195,
-                          1206,
-                          1218,
-                          1227,
-                          1230,
-                          1233,
-                          1234,
-                          1235,
-                          1248,
-                          1256],
-             'eval_split': 0.0,
-             'exclude_episodes': None,
-             'image_transforms': {'backend': 'dataloader',
-                                  'enable': False,
-                                  'gpu_chunk_size': 32,
-                                  'gpu_compile': True,
-                                  'max_num_transforms': 3,
-                                  'random_order': False,
-                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
-                                                                            5.0],
-                                                                'translate': [0.05,
-                                                                              0.05]},
-                                                     'type': 'RandomAffine',
-                                                     'weight': 1.0},
-                                          'brightness': {'kwargs': {'brightness': [0.8,
-                                                                                   1.2]},
-                                                         'type': 'ColorJitter',
-                                                         'weight': 1.0},
-                                          'contrast': {'kwargs': {'contrast': [0.8,
-                                                                               1.2]},
-                                                       'type': 'ColorJitter',
-                                                       'weight': 1.0},
-                                          'hue': {'kwargs': {'hue': [-0.05,
-                                                                     0.05]},
-                                                  'type': 'ColorJitter',
-                                                  'weight': 1.0},
-                                          'saturation': {'kwargs': {'saturation': [0.5,
-                                                                                   1.5]},
-                                                         'type': 'ColorJitter',
-                                                         'weight': 1.0},
-                                          'sharpness': {'kwargs': {'sharpness': [0.5,
-                                                                                 1.5]},
-                                                        'type': 'SharpnessJitter',
-                                                        'weight': 1.0}}},
-             'repo_id': 'lerobot/libero',
-             'repo_type': 'dataset',
-             'return_uint8': False,
-             'revision': None,
-             'root': None,
-             'storage_options': None,
-             'streaming': False,
-             'streaming_byte_budget_gb': 8.0,
-             'streaming_decode_threads': 2,
-             'streaming_decoded_queue_size': 8,
-             'streaming_episode_pool_size': None,
-             'streaming_native_http_connections': None,
-             'streaming_native_http_subranges': 1,
-             'streaming_prefetch_episodes': 8,
-             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
-             'streaming_sidecar_lock_timeout_s': 1800,
-             'subfolder': None,
-             'use_imagenet_stats': True,
-             'video_backend': 'torchcodec',
-             'video_decoder_cache_size': None},
- 'ema': None,
- 'env': None,
- 'env_eval_freq': 20000,
- 'eval': {'batch_size': 2,
-          'max_episode_steps': None,
-          'n_episodes': 50,
-          'recording': False,
-          'recording_private': False,
-          'recording_repo_id': None,
-          'use_async_envs': True},
- 'eval_steps': 0,
- 'job': {'detach': False,
-         'image': 'cr.hf.co/lerobot/lerobot-images:latest-gpu',
-         'tags': [],
-         'target': None,
-         'timeout': '2d'},
- 'job_name': 'sft',
- 'log_freq': 200,
- 'max_eval_samples': 0,
- 'num_workers': 2,
- 'optimizer': {'betas': [0.9, 0.95],
-               'eps': 1e-08,
-               'fused': None,
-               'grad_clip_norm': 10.0,
-               'lr': 0.0001,
-               'type': 'adamw',
-               'weight_decay': 1e-10},
- 'output_dir': '/kaggle/working/sft',
- 'parallelism': {'cfg_parallel': 1,
-                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
-                 'dp_replicate': 1,
-                 'dp_shard': 1},
- 'peft': None,
- 'persistent_workers': True,
- 'policy': {'adapt_to_pi_aloha': False,
-            'add_image_special_tokens': False,
-            'attention_mode': 'cross_attn',
-            'chunk_size': 50,
-            'compile_mode': 'max-autotune',
-            'compile_model': False,
-            'device': 'cuda',
-            'dtype': None,
-            'empty_cameras': 1,
-            'expert_width_multiplier': 0.75,
-            'freeze_vision_encoder': True,
-            'input_features': {'observation.images.camera1': {'shape': [3,
-                                                                        256,
-                                                                        256],
-                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
-                               'observation.images.camera2': {'shape': [3,
-                                                                        256,
-                                                                        256],
-                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
-                               'observation.images.camera3': {'shape': [3,
-                                                                        256,
-                                                                        256],
-                                                              'type': <FeatureType.VISUAL: 'VISUAL'>},
-                               'observation.state': {'shape': [6],
-                                                     'type': <FeatureType.STATE: 'STATE'>}},
-            'license': None,
-            'load_vlm_weights': True,
-            'max_action_dim': 32,
-            'max_period': 4.0,
-            'max_state_dim': 32,
-            'min_period': 0.004,
-            'n_action_steps': 50,
-            'n_obs_steps': 1,
-            'normalization_mapping': {'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
-                                      'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>,
-                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
-            'num_expert_layers': 0,
-            'num_steps': 10,
-            'num_vlm_layers': 16,
-            'optimizer_betas': [0.9, 0.95],
-            'optimizer_eps': 1e-08,
-            'optimizer_fused': None,
-            'optimizer_grad_clip_norm': 10.0,
-            'optimizer_lr': 0.0001,
-            'optimizer_weight_decay': 1e-10,
-            'output_features': {'action': {'shape': [6],
-                                           'type': <FeatureType.ACTION: 'ACTION'>}},
-            'pad_language_to': 'max_length',
-            'prefix_length': 0,
-            'pretrained_path': 'lerobot/smolvla_base',
-            'pretrained_revision': None,
-            'private': None,
-            'push_to_hub': False,
-            'repo_id': None,
-            'resize_imgs_with_padding': [512, 512],
-            'rtc_config': None,
-            'scheduler_decay_lr': 2.5e-06,
-            'scheduler_decay_steps': 30000,
-            'scheduler_warmup_steps': 1000,
-            'self_attn_every_n_layers': 2,
-            'tags': None,
-            'tokenizer_max_length': 48,
-            'train_expert_only': True,
-            'train_state_proj': True,
-            'trust_remote_code': False,
-            'type': 'smolvla',
-            'use_amp': False,
-            'use_cache': True,
-            'use_delta_joint_actions_aloha': False,
-            'use_peft': False,
-            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
- 'prefetch_factor': 4,
- 'rename_map': {'observation.images.image': 'observation.images.camera1',
-                'observation.images.image2': 'observation.images.camera2'},
- 'resume': False,
- 'reward_model': None,
- 'sample_weighting': None,
- 'save_checkpoint': True,
- 'save_checkpoint_to_hub': False,
- 'save_freq': 1000,
- 'scheduler': {'decay_lr': 2.5e-06,
-               'num_decay_steps': 30000,
-               'num_warmup_steps': 1000,
-               'peak_lr': 0.0001,
-               'type': 'cosine_decay_with_warmup'},
- 'seed': 1000,
- 'steps': 20000,
- 'tf32': True,
- 'tolerance_s': 0.0001,
- 'trackio': {'capture_console': True,
-             'disable_artifact': True,
-             'enable': False,
-             'private': None,
-             'project': 'lerobot',
-             'push_to_hub': True,
-             'resume': None,
-             'run_name': None,
-             'space_id': None},
- 'use_policy_training_preset': True}
-INFO 2026-12-17 17:04:21 ot_train.py:577 Creating dataset
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 177, in decode_dataclass
+    instance = origin(**init_args)
+  File "<string>", line 11, in __init__
+  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py", line 369, in __post_init__
+    raise ValueError(
+        f"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}."
+    )
+ValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.
 
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
-Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1062.45it/s]
+The above exception was the direct cause of the following exception:
 
-Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
-Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1160.41it/s]
-
-Fetching 63 files:   0%|          | 0/63 [00:00<?, ?it/s]
-Fetching 63 files:  70%|██████▉   | 44/63 [00:01<00:00, 36.53it/s]
-Fetching 63 files:  76%|███████▌  | 48/63 [00:02<00:00, 19.72it/s]
-Fetching 63 files:  83%|████████▎ | 52/63 [00:02<00:00, 19.68it/s]
-Fetching 63 files:  86%|████████▌ | 54/63 [00:02<00:00, 13.39it/s]
-Fetching 63 files:  89%|████████▉ | 56/63 [00:03<00:00,  9.00it/s]
-Fetching 63 files:  98%|█████████▊| 62/63 [00:03<00:00, 11.94it/s]
-Fetching 63 files: 100%|██████████| 63/63 [00:04<00:00, 14.12it/s]
-INFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy
-Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
-[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-
-Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
-Loading weights:  23%|██▎       | 112/489 [00:00<00:00, 1118.80it/s]
-Loading weights:  46%|████▌     | 224/489 [00:00<00:00, 1077.10it/s]
-Loading weights:  73%|███████▎  | 355/489 [00:00<00:00, 1180.96it/s]
-Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1277.28it/s]
-Reducing the number of VLM layers to 16 ...
-INFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler
-INFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
-INFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft
-INFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)
-INFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)
-INFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50
-INFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
-INFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)
-INFO 2026-12-17 17:04:58 ot_train.py:793 num_total_params=450046176 (450M)
-
-Training:   0%|          | 0/20000 [00:00<?, ?step/s]INFO 2026-12-17 17:04:58 ot_train.py:841 Start offline training on a fixed dataset, with effective batch size: 16
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -316,44 +19,31 @@ Traceback (most recent call last):
   File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 1066, in main
     train()
     ~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py", line 473, in wrapper_inner
-    response = fn(cfg, *args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 857, in train
-    train_tracker, _ = update_policy(
-                       ~~~~~~~~~~~~~^
-        train_tracker,
-        ^^^^^^^^^^^^^^
-    ...<7 lines>...
-        ema=ema,
-        ^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py", line 465, in wrapper_inner
+    cfg = draccus.parse(
+        config_class=argtype,
+        config_path=config_path_cli or config_path,
+        args=cli_args,
     )
-    ^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 270, in update_policy
-    grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)
-  File "/usr/local/lib/python3.13/dist-packages/accelerate/accelerator.py", line 3047, in clip_grad_norm_
-    self.unscale_gradients()
-    ~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/accelerate/accelerator.py", line 2955, in unscale_gradients
-    self.scaler.unscale_(opt)
-    ~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/torch/amp/grad_scaler.py", line 358, in unscale_
-    optimizer_state["found_inf_per_device"] = self._unscale_grads_(
-                                              ~~~~~~~~~~~~~~~~~~~~^
-        optimizer, inv_scale, found_inf, False
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/usr/local/lib/python3.13/dist-packages/torch/amp/grad_scaler.py", line 294, in _unscale_grads_
-    torch._amp_foreach_non_finite_check_and_unscale_(
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        grads,
-        ^^^^^^
-        per_device_found_inf.get(device),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        per_device_inv_scale.get(device),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-NotImplementedError: "_amp_foreach_non_finite_check_and_unscale_cuda" not implemented for 'BFloat16'
-
-Training:   0%|          | 0/20000 [00:42<?, ?step/s]
+  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 220, in parse
+    return parser.parse_args(args)
+           ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 108, in parse_args
+    args, _ = self.parse_known_args(args, namespace, is_parse_args=True)
+              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 145, in parse_known_args
+    parsed_t = self._postprocessing(parsed_args)
+  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 189, in _postprocessing
+    cfg = decoding.decode(self.config_class, deflat_d)
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/registry_utils.py", line 81, in wrapper
+    return base_func(*args, **kw)
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 66, in decode
+    return get_decoding_fn(cls)(raw_value, ())  # type: ignore
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 153, in decode_dataclass
+    raise e
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 151, in decode_dataclass
+    field_value = get_decoding_fn(field_type)(raw_value, (*path, name))
+  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 179, in decode_dataclass
+    raise ParsingError(f"Couldn't instantiate class {stringify_type(cls)} using the given arguments.") from e
+draccus.utils.ParsingError: Couldn't instantiate class AcceleratorConfig using the given arguments.

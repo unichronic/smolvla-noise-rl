@@ -1,7 +1,7 @@
 {
   "run": 2,
-  "paused": false,
-  "pause_reason": "",
+  "paused": true,
+  "pause_reason": "sft failed: lerobot-train exited 1:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 177, in decode_dataclass\n    instance = origin(**init_args)\n  File \"<string>\", line 11, in __init__\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py\", line 369, in __post_init__\n    raise ValueError(\n        f\"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}.\"\n    )\nValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1070, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1066, in main\n    train()\n    ~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py\", line 465, in wrapper_inner\n    cfg = draccus.parse(\n        config_class=argtype,\n        config_path=config_path_cli or config_path,\n        args=cli_args,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 220, in parse\n    return parser.parse_args(args)\n           ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 108, in ",
   "queue": [
     "eval_sft",
     "dsrl",
@@ -14,7 +14,12 @@
     "kernel": "unichron/vla-rl-r2-sft-s0-t3",
     "sources": [],
     "pushed_at": 1797527732.3381426,
-    "budget_hours": 11.0
+    "budget_hours": 11.0,
+    "on_resume": {
+      "segment": 0,
+      "retry": 4,
+      "prev": null
+    }
   },
   "done": {
     "smoke": {
@@ -135,6 +140,10 @@
     {
       "t": "2026-12-17 17:15 UTC",
       "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t3, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-17 17:25 UTC",
+      "msg": "sft failed: lerobot-train exited 1:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 177, in decode_dataclass\n    instance = origin(**init_args)\n  File \"<string>\", line 11, in __init__\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py\", line 369, in __post_init__\n    raise ValueError(\n        f\"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}.\"\n    )\nValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1070, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1066, in main\n    train()\n    ~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py\", line 465, in wrapper_inner\n    cfg = draccus.parse(\n        config_class=argtype,\n        config_path=config_path_cli or config_path,\n        args=cli_args,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 220, in parse\n    return parser.parse_args(args)\n           ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 108, in "
     }
   ]
 }
