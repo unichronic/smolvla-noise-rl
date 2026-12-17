@@ -1,0 +1,15 @@
+{
+  "stage": "baseline",
+  "segment": 0,
+  "started": 1797516162.9911797,
+  "finished": true,
+  "metrics": {
+    "success_rate": 0.775,
+    "ci95": [
+      0.7122575346140798,
+      0.8273771621308439
+    ]
+  },
+  "ok": true,
+  "hours": 2.67
+}

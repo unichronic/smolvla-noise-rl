@@ -3,19 +3,18 @@
   "paused": false,
   "pause_reason": "",
   "queue": [
-    "sft",
     "eval_sft",
     "dsrl",
     "final_eval"
   ],
   "current": {
-    "stage": "baseline",
+    "stage": "sft",
     "segment": 0,
     "retry": 0,
-    "kernel": "unichron/vla-rl-r2-baseline-s0",
+    "kernel": "unichron/vla-rl-r2-sft-s0",
     "sources": [],
-    "pushed_at": 1797516114.291246,
-    "budget_hours": 4.0
+    "pushed_at": 1797526005.1617963,
+    "budget_hours": 11.0
   },
   "done": {
     "smoke": {
@@ -40,6 +39,18 @@
             ]
           }
         }
+      }
+    },
+    "baseline": {
+      "kernel": "unichron/vla-rl-r2-baseline-s0",
+      "finished_at": "2026-12-17 16:46 UTC",
+      "segments": 1,
+      "metrics": {
+        "success_rate": 0.775,
+        "ci95": [
+          0.7122575346140798,
+          0.8273771621308439
+        ]
       }
     }
   },
@@ -84,6 +95,14 @@
     {
       "t": "2026-12-17 14:01 UTC",
       "msg": "Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h)."
+    },
+    {
+      "t": "2026-12-17 16:46 UTC",
+      "msg": "Finished baseline: {\"success_rate\": 0.775, \"ci95\": [0.7122575346140798, 0.8273771621308439]}"
+    },
+    {
+      "t": "2026-12-17 16:46 UTC",
+      "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0, up to 11.0 h)."
     }
   ]
 }

@@ -1,0 +1,5 @@
+[entry 14:01:57] $ apt-get install -y -q libegl1 libgl1 libglib2.0-0 ffmpeg > /dev/null 2>&1 || true
+[entry 14:02:01] $ /usr/bin/python3 -m pip install -q -r /tmp/vla-code/requirements.txt
+[entry 14:02:42] inputs: {}
+[entry 14:02:42] $ /usr/bin/python3 /tmp/vla-code/pipeline/run_stage.py --stage baseline --segment 0 --work /kaggle/working --inputs {} --deadline_hours 3.987
+[entry 16:42:52] done, exit 0
