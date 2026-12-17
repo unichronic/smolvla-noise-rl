@@ -27,7 +27,7 @@
     "batch_size": 16,
     "save_freq": 1000,
     "num_workers": 2,
-    "mixed_precision": "fp16",
+    "mixed_precision": "no",
     "rename_map": {
       "observation.images.image": "observation.images.camera1",
       "observation.images.image2": "observation.images.camera2"
