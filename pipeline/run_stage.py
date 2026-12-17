@@ -231,7 +231,7 @@ def stage_sft(cfg, inputs, work, res, deadline):
                f"--rename_map={json.dumps(s['rename_map'])}",
                f"--batch_size={s['batch_size']}", f"--steps={s['steps']}", f"--save_freq={s['save_freq']}",
                f"--num_workers={s['num_workers']}", f"--accelerator.mixed_precision={s['mixed_precision']}",
-               f"--output_dir={train_dir}", "--job_name=sft"]
+               f"--output_dir={train_dir}", "--job_name=sft", "--trackio.enable=false"]
     rc = run(cmd, deadline, lf)
     ck = latest_checkpoint(train_dir)
     step = int(ck.name) if ck else 0
