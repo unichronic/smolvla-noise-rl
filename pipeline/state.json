@@ -6,16 +6,11 @@
   "current": {
     "stage": "smoke",
     "segment": 0,
-    "retry": 1,
-    "kernel": "unichron/vla-rl-r1-smoke-s0-t1",
+    "retry": 2,
+    "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
     "sources": [],
-    "pushed_at": 1797514785.9860687,
-    "budget_hours": 1.4,
-    "on_resume": {
-      "segment": 0,
-      "retry": 2,
-      "prev": null
-    }
+    "pushed_at": 1797515271.3421655,
+    "budget_hours": 1.4
   },
   "done": {},
   "wait_until": null,
@@ -43,6 +38,10 @@
     {
       "t": "2026-12-17 13:47 UTC",
       "msg": "Resumed."
+    },
+    {
+      "t": "2026-12-17 13:47 UTC",
+      "msg": "Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t2, up to 1.4 h)."
     }
   ]
 }

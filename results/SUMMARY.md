@@ -39,3 +39,4 @@ Traceback (most recent call last):
 ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is not registered. Available policy types: {}
 
 - 2026-12-17 13:47 UTC: Resumed.
+- 2026-12-17 13:47 UTC: Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t2, up to 1.4 h).
