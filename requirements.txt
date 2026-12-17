@@ -1,0 +1,2 @@
+# Kaggle/Colab GPU runs. lerobot 0.7.1 needs Python >= 3.12.
+lerobot[smolvla,libero]==0.7.1

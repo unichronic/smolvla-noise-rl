@@ -1,0 +1,135 @@
+"""Orchestrator state machine against a fake Kaggle, plus the kernel bundle and stage-runner helpers."""
+
+import ast
+import base64
+import io
+import json
+import sys
+import tarfile
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
+
+import orchestrator as orch  # noqa: E402
+import run_stage  # noqa: E402
+
+
+class FakeKaggle:
+    """Each pushed kernel finishes on the next status check; outputs come from a script of statuses."""
+
+    user = "shuv"
+
+    def __init__(self, plan, hours_left=30.0):
+        self.plan = plan  # stage -> list of status dicts, one per segment run (consumed in order)
+        self.pushed = []  # (kernel, metadata, entry source)
+        self.hours_left = hours_left
+        self.outputs = {}
+
+    def push(self, folder, timeout_s, acc):
+        meta = json.loads((Path(folder) / "kernel-metadata.json").read_text())
+        entry = (Path(folder) / "entry.py").read_text()
+        kernel = meta["id"]
+        stage = json.loads(entry.split("STAGE = ")[1].splitlines()[0])
+        self.outputs[kernel] = self.plan[stage].pop(0)
+        self.pushed.append((kernel, meta, entry))
+        return None
+
+    def status(self, kernel):
+        return "COMPLETE", ""
+
+    def output(self, kernel, path):
+        st = self.outputs[kernel]
+        (Path(path) / "status.json").write_text(json.dumps(st))
+        r = Path(path) / "results" / st["stage"]
+        r.mkdir(parents=True)
+        (r / f"{st['stage']}.json").write_text(json.dumps({"success_rate": 0.5, "ci95": [0.4, 0.6]}))
+
+    def gpu_hours_left(self):
+        return self.hours_left, time.time() + 3 * 24 * 3600
+
+
+@pytest.fixture()
+def repo(tmp_path, monkeypatch):
+    monkeypatch.setattr(orch, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(orch, "RESULTS", tmp_path / "results")
+    return tmp_path
+
+
+def ok(stage, finished=True, **m):
+    return {"stage": stage, "ok": True, "finished": finished, "metrics": m}
+
+
+def drive(client, *argv, ticks=20):
+    orch.main(["start", *argv], client_factory=lambda: client)
+    for _ in range(ticks):
+        orch.main(["tick"], client_factory=lambda: client)
+    return orch.load_state()
+
+
+def test_full_pipeline_with_resume_and_dependencies(repo):
+    plan = {"smoke": [ok("smoke")], "baseline": [ok("baseline")],
+            "sft": [ok("sft", False, step=8000), ok("sft", False, step=16000), ok("sft", step=20000)],
+            "eval_sft": [ok("eval_sft")], "dsrl": [ok("dsrl", False, iteration=200), ok("dsrl")],
+            "final_eval": [ok("final_eval")]}
+    k = FakeKaggle(plan)
+    st = drive(k)
+    assert set(st["done"]) == {"smoke", "baseline", "sft", "eval_sft", "dsrl", "final_eval"}
+    assert not st["queue"] and st["current"] is None and not st["paused"]
+    ids = [m["id"] for _, m, _ in k.pushed]
+    assert ids[2:5] == ["shuv/vla-rl-r1-sft-s0", "shuv/vla-rl-r1-sft-s1", "shuv/vla-rl-r1-sft-s2"]
+    meta = {m["id"]: m for _, m, _ in k.pushed}
+    # a resumed segment mounts the previous segment; later stages mount what they need
+    assert meta["shuv/vla-rl-r1-sft-s1"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s0"]
+    assert meta["shuv/vla-rl-r1-dsrl-s1"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s2", "shuv/vla-rl-r1-dsrl-s0"]
+    assert meta["shuv/vla-rl-r1-final-eval-s0"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s2", "shuv/vla-rl-r1-dsrl-s1"]
+    assert all(m["is_private"] == "true" and m["enable_gpu"] == "true" for m in meta.values())
+    summary = (repo / "results" / "SUMMARY.md").read_text()
+    assert "50.0% (95% CI 40.0–60.0%)" in summary
+
+
+def test_failure_retries_once_then_pauses_and_resume_retries(repo):
+    bad = {"stage": "smoke", "ok": False, "finished": False, "error": "EGL not found"}
+    k = FakeKaggle({"smoke": [bad, bad, ok("smoke")]})
+    st = drive(k, "--stages", "smoke", ticks=5)
+    assert st["paused"] and "EGL not found" in st["pause_reason"]
+    assert [m["id"] for _, m, _ in k.pushed] == ["shuv/vla-rl-r1-smoke-s0", "shuv/vla-rl-r1-smoke-s0-t1"]
+    orch.main(["resume"], client_factory=lambda: k)
+    for _ in range(3):
+        orch.main(["tick"], client_factory=lambda: k)
+    st = orch.load_state()
+    assert "smoke" in st["done"] and not st["paused"]
+
+
+def test_waits_for_quota(repo):
+    k = FakeKaggle({"baseline": [ok("baseline")]}, hours_left=1.0)
+    st = drive(k, "--stages", "baseline", ticks=2)
+    assert not k.pushed and st["wait_until"] and st["queue"] == ["baseline"]
+    assert "Waiting for GPU quota" in st["log"][-1]["msg"]
+
+
+def test_kernel_entry_is_valid_and_bundles_the_code(tmp_path):
+    orch.build_kernel(tmp_path, "shuv", "vla-rl-r1-sft-s0", "sft", 0, 10.5, [])
+    src = (tmp_path / "entry.py").read_text()
+    tree = ast.parse(src)
+    consts = {n.targets[0].id: n.value for n in tree.body if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
+    assert ast.literal_eval(consts["STAGE"]) == "sft"
+    blob = base64.b64decode(ast.literal_eval(consts["BUNDLE"]))
+    names = tarfile.open(fileobj=io.BytesIO(blob)).getnames()
+    for need in ["vla_rl/sac.py", "scripts/train_dsrl.py", "pipeline/run_stage.py", "pipeline/config.json", "requirements.txt"]:
+        assert need in names
+    assert not any("__pycache__" in n for n in names)
+    assert json.loads((tmp_path / "kernel-metadata.json").read_text())["code_file"] == "entry.py"
+
+
+def test_latest_checkpoint_and_deadline_kill(tmp_path):
+    for s in ["001000", "003000", "002000"]:
+        (tmp_path / "run" / "checkpoints" / s / "pretrained_model").mkdir(parents=True)
+    assert run_stage.find_train_dir(tmp_path) == tmp_path / "run"
+    assert run_stage.latest_checkpoint(tmp_path / "run").name == "003000"
+    t0 = time.time()
+    rc = run_stage.run([sys.executable, "-c", "import time; time.sleep(300)"], deadline=time.time() - 1, log_file=tmp_path / "l.txt")
+    assert rc == -9 and time.time() - t0 < 200

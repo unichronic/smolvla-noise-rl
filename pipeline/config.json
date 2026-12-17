@@ -1,0 +1,45 @@
+{
+  "kernel_prefix": "vla-rl",
+  "accelerator": "NvidiaTeslaT4",
+  "segment_hours": 11.0,
+  "min_quota_hours": 2.0,
+  "max_segments": 4,
+  "max_retries": 1,
+  "suite": "libero_object",
+  "n_envs": 4,
+  "eval_episodes_per_task": 20,
+  "stages": [
+    {"name": "smoke", "needs": [], "resumable": false, "est_hours": 0.7},
+    {"name": "baseline", "needs": [], "resumable": false, "est_hours": 2.0},
+    {"name": "sft", "needs": [], "resumable": true, "est_hours": 11.0},
+    {"name": "eval_sft", "needs": ["sft"], "resumable": false, "est_hours": 2.0},
+    {"name": "dsrl", "needs": ["sft"], "resumable": true, "est_hours": 11.0},
+    {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 2.0}
+  ],
+  "baseline": {
+    "policy": "HuggingFaceVLA/smolvla_libero"
+  },
+  "sft": {
+    "base_policy": "lerobot/smolvla_base",
+    "dataset": "lerobot/libero",
+    "demos_per_task": 5,
+    "steps": 20000,
+    "batch_size": 16,
+    "save_freq": 1000,
+    "num_workers": 2,
+    "mixed_precision": "fp16",
+    "rename_map": {
+      "observation.images.image": "observation.images.camera1",
+      "observation.images.image2": "observation.images.camera2"
+    },
+    "empty_cameras": 1
+  },
+  "dsrl": {
+    "iterations": 400,
+    "warmup_iterations": 20,
+    "updates_per_iter": 64,
+    "batch_size": 256,
+    "eval_every": 100,
+    "eval_episodes_per_task": 10
+  }
+}

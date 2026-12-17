@@ -1,0 +1,86 @@
+name: pipeline
+
+# Runs the Kaggle GPU pipeline without anyone pressing buttons.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   KAGGLE_USERNAME   your Kaggle user name
+#   KAGGLE_API_TOKEN  from kaggle.com/settings > API > Generate New Token
+#                     (or KAGGLE_KEY, the key in an older kaggle.json)
+# Start everything once with: Actions > pipeline > Run workflow > command "start".
+
+on:
+  schedule:
+    - cron: "17 * * * *" # hourly check on the running Kaggle session
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "start = queue a new run; tick = check now; pause / resume; status"
+        type: choice
+        options: [tick, start, pause, resume, status]
+        default: tick
+      stages:
+        description: "For start: comma-separated stages (blank = all): smoke,baseline,sft,eval_sft,dsrl,final_eval"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Skip when idle
+        id: idle
+        env:
+          CMD: ${{ inputs.command || 'tick' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, pathlib
+          p = pathlib.Path("pipeline/state.json")
+          s = json.loads(p.read_text()) if p.exists() else {}
+          idle = (not s.get("current") and not s.get("queue")) or s.get("paused") \
+              or (s.get("wait_until") and time.time() < s["wait_until"])
+          skip = os.environ["CMD"] == "tick" and bool(idle)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"skip={'true' if skip else 'false'}\n")
+          print("idle, nothing to do" if skip else "working")
+          PY
+
+      - uses: actions/setup-python@v5
+        if: steps.idle.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install the Kaggle CLI
+        if: steps.idle.outputs.skip != 'true'
+        run: pip install -q "kaggle>=2.0,<3"
+
+      - name: Run the orchestrator
+        id: orch
+        if: steps.idle.outputs.skip != 'true'
+        env:
+          CMD: ${{ inputs.command || 'tick' }}
+          STAGES: ${{ inputs.stages }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: python pipeline/orchestrator.py "$CMD" --stages "$STAGES"
+
+      - name: Commit state and results
+        if: steps.idle.outputs.skip != 'true' && inputs.command != 'status'
+        env:
+          MSG: ${{ steps.orch.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pipeline/state.json results
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "pipeline: ${MSG:-update}"
+          git push

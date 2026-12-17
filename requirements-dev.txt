@@ -1,0 +1,3 @@
+# CPU-only tests (no simulator or model download needed)
+lerobot[smolvla,dataset]==0.7.1
+pytest
