@@ -77,9 +77,12 @@ def run(cmd: list[str], deadline: float | None = None, log_file: Path | None = N
 
 
 def tail(path: Path, n: int = 80) -> str:
+    """Last n lines of a log, without the Hub's repeated unauthenticated-request warnings."""
     if not path.exists():
         return ""
-    return "".join(path.read_text(errors="replace").splitlines(keepends=True)[-n:])
+    lines = [l for l in path.read_text(errors="replace").splitlines(keepends=True)
+             if "unauthenticated requests to the HF Hub" not in l]
+    return "".join(lines[-n:])
 
 
 def latest_checkpoint(train_dir: Path) -> Path | None:
@@ -111,6 +114,7 @@ def stage_smoke(cfg, inputs, work, res, deadline):
     run(["nvidia-smi"], log_file=res / "nvidia_smi.txt")
     code = (
         "import json, torch, lerobot\n"
+        "import lerobot.policies  # registers the policy config classes\n"
         "from lerobot.configs.policies import PreTrainedConfig\n"
         "from lerobot.datasets.dataset_metadata import LeRobotDatasetMetadata\n"
         "out = {'torch': torch.__version__, 'cuda': torch.cuda.is_available(), 'lerobot': lerobot.__version__}\n"
