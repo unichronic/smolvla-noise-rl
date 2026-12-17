@@ -1,0 +1,27 @@
+{
+  "run": 1,
+  "paused": false,
+  "pause_reason": "",
+  "queue": [],
+  "current": {
+    "stage": "smoke",
+    "segment": 0,
+    "retry": 0,
+    "kernel": "unichron/vla-rl-r1-smoke-s0",
+    "sources": [],
+    "pushed_at": 1797511404.7601805,
+    "budget_hours": 11.0
+  },
+  "done": {},
+  "wait_until": null,
+  "log": [
+    {
+      "t": "2026-12-17 12:43 UTC",
+      "msg": "Run 1 queued: smoke."
+    },
+    {
+      "t": "2026-12-17 12:43 UTC",
+      "msg": "Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0, up to 11.0 h)."
+    }
+  ]
+}
