@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 17:27 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 17:28 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -10,7 +10,6 @@ Updated 2026-12-17 17:27 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-17 13:57 UTC: Finished smoke: {"success_rate": 0.5, "per_task": {"libero_object/0": {"n": 2, "successes": 1, "episodes": [{"seed": 100000, "success": false}, {"seed": 100001, "success": true}]}}}
 - 2026-12-17 14:01 UTC: Run 2 queued: baseline, sft, eval_sft, dsrl, final_eval.
 - 2026-12-17 14:01 UTC: Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h).
 - 2026-12-17 16:46 UTC: Finished baseline: {"success_rate": 0.775, "ci95": [0.7122575346140798, 0.8273771621308439]}
@@ -120,3 +119,4 @@ Traceback (most recent call last):
            ~~~~~~~~~~~~~~~~~^^^^^^
   File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 108, in 
 - 2026-12-17 17:27 UTC: Resumed.
+- 2026-12-17 17:28 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t4, up to 11.0 h).

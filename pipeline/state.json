@@ -10,16 +10,11 @@
   "current": {
     "stage": "sft",
     "segment": 0,
-    "retry": 3,
-    "kernel": "unichron/vla-rl-r2-sft-s0-t3",
+    "retry": 4,
+    "kernel": "unichron/vla-rl-r2-sft-s0-t4",
     "sources": [],
-    "pushed_at": 1797527732.3381426,
-    "budget_hours": 11.0,
-    "on_resume": {
-      "segment": 0,
-      "retry": 4,
-      "prev": null
-    }
+    "pushed_at": 1797528532.0645592,
+    "budget_hours": 11.0
   },
   "done": {
     "smoke": {
@@ -148,6 +143,10 @@
     {
       "t": "2026-12-17 17:27 UTC",
       "msg": "Resumed."
+    },
+    {
+      "t": "2026-12-17 17:28 UTC",
+      "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t4, up to 11.0 h)."
     }
   ]
 }
