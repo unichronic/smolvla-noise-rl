@@ -6,11 +6,11 @@
   "current": {
     "stage": "smoke",
     "segment": 0,
-    "retry": 0,
-    "kernel": "unichron/vla-rl-r1-smoke-s0",
+    "retry": 1,
+    "kernel": "unichron/vla-rl-r1-smoke-s0-t1",
     "sources": [],
-    "pushed_at": 1797511404.7601805,
-    "budget_hours": 11.0
+    "pushed_at": 1797514785.9860687,
+    "budget_hours": 1.4
   },
   "done": {},
   "wait_until": null,
@@ -22,6 +22,14 @@
     {
       "t": "2026-12-17 12:43 UTC",
       "msg": "Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-17 13:39 UTC",
+      "msg": "smoke segment 0 failed (inspect failed:\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nWARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate l); retrying once."
+    },
+    {
+      "t": "2026-12-17 13:39 UTC",
+      "msg": "Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t1, up to 1.4 h)."
     }
   ]
 }
