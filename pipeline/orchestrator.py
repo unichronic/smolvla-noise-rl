@@ -171,6 +171,8 @@ def push_segment(state, cfg, client, stage: str, segment: int, retry: int, prev_
         return note(state, f"Waiting for GPU quota: {left:.1f} h left this week, {stage} needs {need:.1f} h. "
                            f"Trying again after {iso(state['wait_until'])}.")
     budget = cfg["segment_hours"] if left is None else min(cfg["segment_hours"], left - 0.3)
+    if not sc["resumable"]:  # one-shot stages get a cap near their estimate, so a hang can't burn a whole session
+        budget = min(budget, max(1.0, 2 * sc["est_hours"]))
     sources = [state["done"][n]["kernel"] for n in sc["needs"]]
     if prev_kernel:
         sources.append(prev_kernel)
