@@ -230,8 +230,10 @@ def stage_sft(cfg, inputs, work, res, deadline):
                f"--dataset.repo_id={s['dataset']}", f"--dataset.episodes={json.dumps(episodes)}",
                f"--rename_map={json.dumps(s['rename_map'])}",
                f"--batch_size={s['batch_size']}", f"--steps={s['steps']}", f"--save_freq={s['save_freq']}",
-               f"--num_workers={s['num_workers']}", f"--accelerator.mixed_precision={s['mixed_precision']}",
+               f"--num_workers={s['num_workers']}",
                f"--output_dir={train_dir}", "--job_name=sft", "--trackio.enable=false"]
+        if s.get("mixed_precision", "no") not in ("no", "", None):  # "no" is the default; draccus would read it as False
+            cmd.append(f"--accelerator.mixed_precision={s['mixed_precision']}")
     rc = run(cmd, deadline, lf)
     ck = latest_checkpoint(train_dir)
     step = int(ck.name) if ck else 0
