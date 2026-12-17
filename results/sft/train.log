@@ -1,6 +1,6 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-INFO 2026-12-17 16:58:10 ot_train.py:558 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
+INFO 2026-12-17 17:04:21 ot_train.py:558 {'accelerator': {'activation_checkpointing': {'mode': <ActivationCheckpointingMode.NONE: 'none'>},
                  'compile': {'backend': 'inductor',
                              'enabled': False,
                              'mode': None,
@@ -262,7 +262,7 @@ INFO 2026-12-17 16:58:10 ot_train.py:558 {'accelerator': {'activation_checkpoint
  'tolerance_s': 0.0001,
  'trackio': {'capture_console': True,
              'disable_artifact': True,
-             'enable': True,
+             'enable': False,
              'private': None,
              'project': 'lerobot',
              'push_to_hub': True,
@@ -270,6 +270,43 @@ INFO 2026-12-17 16:58:10 ot_train.py:558 {'accelerator': {'activation_checkpoint
              'run_name': None,
              'space_id': None},
  'use_policy_training_preset': True}
+INFO 2026-12-17 17:04:21 ot_train.py:577 Creating dataset
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1062.45it/s]
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1160.41it/s]
+
+Fetching 63 files:   0%|          | 0/63 [00:00<?, ?it/s]
+Fetching 63 files:  70%|██████▉   | 44/63 [00:01<00:00, 36.53it/s]
+Fetching 63 files:  76%|███████▌  | 48/63 [00:02<00:00, 19.72it/s]
+Fetching 63 files:  83%|████████▎ | 52/63 [00:02<00:00, 19.68it/s]
+Fetching 63 files:  86%|████████▌ | 54/63 [00:02<00:00, 13.39it/s]
+Fetching 63 files:  89%|████████▉ | 56/63 [00:03<00:00,  9.00it/s]
+Fetching 63 files:  98%|█████████▊| 62/63 [00:03<00:00, 11.94it/s]
+Fetching 63 files: 100%|██████████| 63/63 [00:04<00:00, 14.12it/s]
+INFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 112/489 [00:00<00:00, 1118.80it/s]
+Loading weights:  46%|████▌     | 224/489 [00:00<00:00, 1077.10it/s]
+Loading weights:  73%|███████▎  | 355/489 [00:00<00:00, 1180.96it/s]
+Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1277.28it/s]
+Reducing the number of VLM layers to 16 ...
+INFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler
+INFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft
+INFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)
+INFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)
+INFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50
+INFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)
+INFO 2026-12-17 17:04:58 ot_train.py:793 num_total_params=450046176 (450M)
+
+Training:   0%|          | 0/20000 [00:00<?, ?step/s]INFO 2026-12-17 17:04:58 ot_train.py:841 Start offline training on a fixed dataset, with effective batch size: 16
 Traceback (most recent call last):
   File "<frozen runpy>", line 203, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
@@ -281,17 +318,42 @@ Traceback (most recent call last):
     ~~~~~^^
   File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py", line 473, in wrapper_inner
     response = fn(cfg, *args, **kwargs)
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 560, in train
-    trackio_logger = make_trackio_logger(cfg) if is_main_process() else None
-                     ~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/common/trackio_utils.py", line 130, in make_trackio_logger
-    return TrackioLogger(cfg) if cfg.trackio.enable and cfg.trackio.project else None
-           ~~~~~~~~~~~~~^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/common/trackio_utils.py", line 137, in __init__
-    require_package("trackio", "training")
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/utils/import_utils.py", line 123, in require_package
-    raise ImportError(
-    ...<2 lines>...
+  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 857, in train
+    train_tracker, _ = update_policy(
+                       ~~~~~~~~~~~~~^
+        train_tracker,
+        ^^^^^^^^^^^^^^
+    ...<7 lines>...
+        ema=ema,
+        ^^^^^^^^
     )
-ImportError: 'trackio' is required but not installed. Install it with: pip install 'lerobot[training]' (or uv pip install 'lerobot[training]')
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 270, in update_policy
+    grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/accelerator.py", line 3047, in clip_grad_norm_
+    self.unscale_gradients()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/accelerate/accelerator.py", line 2955, in unscale_gradients
+    self.scaler.unscale_(opt)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/amp/grad_scaler.py", line 358, in unscale_
+    optimizer_state["found_inf_per_device"] = self._unscale_grads_(
+                                              ~~~~~~~~~~~~~~~~~~~~^
+        optimizer, inv_scale, found_inf, False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/amp/grad_scaler.py", line 294, in _unscale_grads_
+    torch._amp_foreach_non_finite_check_and_unscale_(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        grads,
+        ^^^^^^
+        per_device_found_inf.get(device),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        per_device_inv_scale.get(device),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+NotImplementedError: "_amp_foreach_non_finite_check_and_unscale_cuda" not implemented for 'BFloat16'
+
+Training:   0%|          | 0/20000 [00:42<?, ?step/s]

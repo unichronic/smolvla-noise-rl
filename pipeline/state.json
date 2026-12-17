@@ -1,7 +1,7 @@
 {
   "run": 2,
-  "paused": false,
-  "pause_reason": "",
+  "paused": true,
+  "pause_reason": "sft failed: \u2588\u2589 | 56/63 [00:03<00:00,  9.00it/s]\nFetching 63 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 62/63 [00:03<00:00, 11.94it/s]\nFetching 63 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 63/63 [00:04<00:00, 14.12it/s]\nINFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy\nLoading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...\n[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/489 [00:00<?, ?it/s]\nLoading weights:  23%|\u2588\u2588\u258e       | 112/489 [00:00<00:00, 1118.80it/s]\nLoading weights:  46%|\u2588\u2588\u2588\u2588\u258c     | 224/489 [00:00<00:00, 1077.10it/s]\nLoading weights:  73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 355/489 [00:00<00:00, 1180.96it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 489/489 [00:00<00:00, 1277.28it/s]\nReducing the number of VLM layers to 16 ...\nINFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler\nINFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 \u2192 666, decay: 30000 \u2192 20000 (scale factor: 0.667)\nINFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft\nINFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)\nINFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)\nINFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50\nINFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)\nINFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)\nINFO 2026-",
   "queue": [
     "eval_sft",
     "dsrl",
@@ -14,7 +14,12 @@
     "kernel": "unichron/vla-rl-r2-sft-s0-t2",
     "sources": [],
     "pushed_at": 1797526929.1750066,
-    "budget_hours": 11.0
+    "budget_hours": 11.0,
+    "on_resume": {
+      "segment": 0,
+      "retry": 3,
+      "prev": null
+    }
   },
   "done": {
     "smoke": {
@@ -123,6 +128,10 @@
     {
       "t": "2026-12-17 17:02 UTC",
       "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t2, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-17 17:12 UTC",
+      "msg": "sft failed: \u2588\u2589 | 56/63 [00:03<00:00,  9.00it/s]\nFetching 63 files:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 62/63 [00:03<00:00, 11.94it/s]\nFetching 63 files: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 63/63 [00:04<00:00, 14.12it/s]\nINFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy\nLoading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...\n[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n\nLoading weights:   0%|          | 0/489 [00:00<?, ?it/s]\nLoading weights:  23%|\u2588\u2588\u258e       | 112/489 [00:00<00:00, 1118.80it/s]\nLoading weights:  46%|\u2588\u2588\u2588\u2588\u258c     | 224/489 [00:00<00:00, 1077.10it/s]\nLoading weights:  73%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e  | 355/489 [00:00<00:00, 1180.96it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 489/489 [00:00<00:00, 1277.28it/s]\nReducing the number of VLM layers to 16 ...\nINFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler\nINFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 \u2192 666, decay: 30000 \u2192 20000 (scale factor: 0.667)\nINFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft\nINFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)\nINFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)\nINFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50\nINFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)\nINFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)\nINFO 2026-"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 17:02 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 17:12 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -8,11 +8,31 @@ Updated 2026-12-17 17:02 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 | Few-demo SFT (before RL) | not run yet |
 | Few-demo SFT + noise-steering RL | not run yet |
 
+Pipeline paused: sft failed: █▉ | 56/63 [00:03<00:00,  9.00it/s]
+Fetching 63 files:  98%|█████████▊| 62/63 [00:03<00:00, 11.94it/s]
+Fetching 63 files: 100%|██████████| 63/63 [00:04<00:00, 14.12it/s]
+INFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 112/489 [00:00<00:00, 1118.80it/s]
+Loading weights:  46%|████▌     | 224/489 [00:00<00:00, 1077.10it/s]
+Loading weights:  73%|███████▎  | 355/489 [00:00<00:00, 1180.96it/s]
+Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1277.28it/s]
+Reducing the number of VLM layers to 16 ...
+INFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler
+INFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft
+INFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)
+INFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)
+INFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50
+INFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)
+INFO 2026-
+
 ## Pipeline log
 
-- 2026-12-17 13:39 UTC: smoke segment 0 failed (inspect failed:
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate l); retrying once.
 - 2026-12-17 13:39 UTC: Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t1, up to 1.4 h).
 - 2026-12-17 13:46 UTC: smoke failed: inspect failed:
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
@@ -91,3 +111,25 @@ ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is 
  'schedule
 - 2026-12-17 17:00 UTC: Resumed.
 - 2026-12-17 17:02 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t2, up to 11.0 h).
+- 2026-12-17 17:12 UTC: sft failed: █▉ | 56/63 [00:03<00:00,  9.00it/s]
+Fetching 63 files:  98%|█████████▊| 62/63 [00:03<00:00, 11.94it/s]
+Fetching 63 files: 100%|██████████| 63/63 [00:04<00:00, 14.12it/s]
+INFO 2026-12-17 17:04:27 ot_train.py:616 Creating policy
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:  23%|██▎       | 112/489 [00:00<00:00, 1118.80it/s]
+Loading weights:  46%|████▌     | 224/489 [00:00<00:00, 1077.10it/s]
+Loading weights:  73%|███████▎  | 355/489 [00:00<00:00, 1180.96it/s]
+Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1277.28it/s]
+Reducing the number of VLM layers to 16 ...
+INFO 2026-12-17 17:04:58 ot_train.py:711 Creating optimizer and scheduler
+INFO 2026-12-17 17:04:58 hedulers.py:156 Auto-scaling LR scheduler: num_training_steps (20000) < num_decay_steps (30000). Scaling warmup: 1000 → 666, decay: 30000 → 20000 (scale factor: 0.667)
+INFO 2026-12-17 17:04:58 ot_train.py:777 Output dir: /kaggle/working/sft
+INFO 2026-12-17 17:04:58 ot_train.py:784 cfg.steps=20000 (20K)
+INFO 2026-12-17 17:04:58 ot_train.py:785 dataset.num_frames=7347 (7K)
+INFO 2026-12-17 17:04:58 ot_train.py:786 dataset.num_episodes=50
+INFO 2026-12-17 17:04:58 ot_train.py:787 Effective batch size: 16 x 1 dp workers x 1 grad accum = 16 (topology: dp_replicate=1, dp_shard=1)
+INFO 2026-12-17 17:04:58 ot_train.py:792 num_learnable_params=99880992 (100M)
+INFO 2026-
