@@ -44,6 +44,37 @@ def select(episode_tasks: dict[int, list[str]], languages: list[str], per_task: 
     return out
 
 
+def task_names_by_index(meta) -> dict[int, str]:
+    """meta.tasks is a DataFrame (task string index, task_index column) in v3, a dict in v2.x."""
+    t = meta.tasks
+    if hasattr(t, "reset_index"):
+        df = t.reset_index()
+        name_col = "task" if "task" in df.columns else df.columns[0]
+        return {int(r["task_index"]): str(r[name_col]) for _, r in df.iterrows()}
+    return {int(k): str(v) for k, v in dict(t).items()}
+
+
+def load_episode_tasks(meta, repo_id: str) -> dict[int, list[str]]:
+    """Episode index -> task strings, whichever way this dataset version stores it."""
+    eps = meta.episodes
+    cols = list(getattr(eps, "column_names", None) or (eps[0].keys() if len(eps) else []))
+    print(f"episodes metadata columns: {cols}", file=sys.stderr)
+    if "tasks" in cols:
+        return {int(r["episode_index"]): list(r["tasks"]) for r in eps}
+    names = task_names_by_index(meta)
+    if "task_index" in cols:
+        return {int(r["episode_index"]): [names[int(r["task_index"])]] for r in eps}
+    # Fall back to the frame table: every frame carries episode_index and task_index.
+    from lerobot.datasets.lerobot_dataset import LeRobotDataset
+
+    ds = LeRobotDataset(repo_id, download_videos=False)
+    frames = ds.hf_dataset.select_columns(["episode_index", "task_index"]).with_format("numpy")[:]
+    out: dict[int, list[str]] = {}
+    for e, ti in zip(frames["episode_index"].tolist(), frames["task_index"].tolist()):
+        out.setdefault(int(e), [names[int(ti)]])
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--repo_id", default="lerobot/libero")
@@ -57,7 +88,7 @@ def main():
 
     meta = LeRobotDatasetMetadata(args.repo_id)
     meta.ensure_readable()
-    episode_tasks = {int(r["episode_index"]): list(r["tasks"]) for r in meta.episodes}
+    episode_tasks = load_episode_tasks(meta, args.repo_id)
     chosen = select(episode_tasks, suite_task_languages(args.suite), args.per_task, args.seed)
     missing = [t for t, eps in chosen.items() if len(eps) < args.per_task]
     if missing:

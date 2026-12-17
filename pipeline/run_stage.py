@@ -195,7 +195,10 @@ def stage_sft(cfg, inputs, work, res, deadline):
                            capture_output=True, text=True, cwd=ROOT, input="n\n" * 20)
         if p.returncode != 0:
             raise RuntimeError("select_episodes failed:\n" + p.stderr[-3000:])
+        (res / "select_episodes.log").write_text(p.stderr[-20000:])
         episodes = json.loads(p.stdout.strip().splitlines()[-1])
+        if len(episodes) < s["demos_per_task"]:
+            raise RuntimeError(f"only {len(episodes)} demo episodes matched the suite's tasks:\n" + p.stderr[-3000:])
         cmd = [PY, "-m", "lerobot.scripts.lerobot_train",
                f"--policy.path={s['base_policy']}", "--policy.push_to_hub=false",
                f"--policy.empty_cameras={s['empty_cameras']}",
