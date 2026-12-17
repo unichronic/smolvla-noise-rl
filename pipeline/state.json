@@ -1,9 +1,22 @@
 {
-  "run": 1,
+  "run": 2,
   "paused": false,
   "pause_reason": "",
-  "queue": [],
-  "current": null,
+  "queue": [
+    "sft",
+    "eval_sft",
+    "dsrl",
+    "final_eval"
+  ],
+  "current": {
+    "stage": "baseline",
+    "segment": 0,
+    "retry": 0,
+    "kernel": "unichron/vla-rl-r2-baseline-s0",
+    "sources": [],
+    "pushed_at": 1797516114.291246,
+    "budget_hours": 4.0
+  },
   "done": {
     "smoke": {
       "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
@@ -63,6 +76,14 @@
     {
       "t": "2026-12-17 13:57 UTC",
       "msg": "Finished smoke: {\"success_rate\": 0.5, \"per_task\": {\"libero_object/0\": {\"n\": 2, \"successes\": 1, \"episodes\": [{\"seed\": 100000, \"success\": false}, {\"seed\": 100001, \"success\": true}]}}}"
+    },
+    {
+      "t": "2026-12-17 14:01 UTC",
+      "msg": "Run 2 queued: baseline, sft, eval_sft, dsrl, final_eval."
+    },
+    {
+      "t": "2026-12-17 14:01 UTC",
+      "msg": "Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h)."
     }
   ]
 }

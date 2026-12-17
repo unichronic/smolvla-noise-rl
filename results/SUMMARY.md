@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 13:57 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 14:01 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -41,3 +41,5 @@ ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is 
 - 2026-12-17 13:47 UTC: Resumed.
 - 2026-12-17 13:47 UTC: Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t2, up to 1.4 h).
 - 2026-12-17 13:57 UTC: Finished smoke: {"success_rate": 0.5, "per_task": {"libero_object/0": {"n": 2, "successes": 1, "episodes": [{"seed": 100000, "success": false}, {"seed": 100001, "success": true}]}}}
+- 2026-12-17 14:01 UTC: Run 2 queued: baseline, sft, eval_sft, dsrl, final_eval.
+- 2026-12-17 14:01 UTC: Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h).
