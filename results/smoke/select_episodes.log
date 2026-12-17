@@ -1,0 +1,11 @@
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 984.12it/s]
+Traceback (most recent call last):
+  File "/tmp/vla-code/scripts/select_episodes.py", line 72, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/vla-code/scripts/select_episodes.py", line 60, in main
+    episode_tasks = {int(r["episode_index"]): list(r["tasks"]) for r in meta.episodes}
+                                                   ~^^^^^^^^^
+KeyError: 'tasks'

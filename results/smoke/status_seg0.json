@@ -1,9 +1,27 @@
 {
   "stage": "smoke",
   "segment": 0,
-  "started": 1797514841.7365057,
-  "ok": false,
-  "finished": false,
-  "error": "inspect failed:\nWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nWARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/policies.py\", line 238, in from_pretrained\n    config_cls = cls.get_choice_class(policy_type)\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/choice_types.py\", line 78, in get_choice_class\n    return cls._choice_registry[name]\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^\nKeyError: 'smolvla'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n    c = PreTrainedConfig.from_pretrained(p)\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/policies.py\", line 240, in from_pretrained\n    raise ValueError(\n    ...<2 lines>...\n    ) from e\nValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is not registered. Available policy types: {}\n",
-  "hours": 0.01
+  "started": 1797515321.3564386,
+  "finished": true,
+  "metrics": {
+    "success_rate": 0.5,
+    "per_task": {
+      "libero_object/0": {
+        "n": 2,
+        "successes": 1,
+        "episodes": [
+          {
+            "seed": 100000,
+            "success": false
+          },
+          {
+            "seed": 100001,
+            "success": true
+          }
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "hours": 0.08
 }

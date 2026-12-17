@@ -1,20 +1,9 @@
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/policies.py", line 238, in from_pretrained
-    config_cls = cls.get_choice_class(policy_type)
-  File "/usr/local/lib/python3.13/dist-packages/draccus/choice_types.py", line 78, in get_choice_class
-    return cls._choice_registry[name]
-           ~~~~~~~~~~~~~~~~~~~~^^^^^^
-KeyError: 'smolvla'
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "<string>", line 7, in <module>
-    c = PreTrainedConfig.from_pretrained(p)
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/policies.py", line 240, in from_pretrained
-    raise ValueError(
-    ...<2 lines>...
-    ) from e
-ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is not registered. Available policy types: {}
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files:  25%|██▌       | 1/4 [00:00<00:00,  3.80it/s]
+Fetching 4 files:  75%|███████▌  | 3/4 [00:01<00:00,  1.42it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  2.01it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:02<00:00,  1.91it/s]
+INSPECT {"torch": "2.11.0+cu130", "cuda": true, "lerobot": "0.7.1", "gpu": "Tesla T4", "lerobot/smolvla_base": {"input_features": {"observation.state": [6], "observation.images.camera1": [3, 256, 256], "observation.images.camera2": [3, 256, 256], "observation.images.camera3": [3, 256, 256]}}, "HuggingFaceVLA/smolvla_libero": {"input_features": {"observation.images.image": [3, 256, 256], "observation.images.image2": [3, 256, 256], "observation.state": [8]}}, "dataset_features": {"observation.images.image": [256, 256, 3], "observation.images.image2": [256, 256, 3], "observation.state": [8], "action": [7], "timestamp": [1], "frame_index": [1], "episode_index": [1], "index": [1], "task_index": [1]}, "dataset_episodes": 1693}

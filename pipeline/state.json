@@ -3,16 +3,33 @@
   "paused": false,
   "pause_reason": "",
   "queue": [],
-  "current": {
-    "stage": "smoke",
-    "segment": 0,
-    "retry": 2,
-    "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
-    "sources": [],
-    "pushed_at": 1797515271.3421655,
-    "budget_hours": 1.4
+  "current": null,
+  "done": {
+    "smoke": {
+      "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
+      "finished_at": "2026-12-17 13:57 UTC",
+      "segments": 1,
+      "metrics": {
+        "success_rate": 0.5,
+        "per_task": {
+          "libero_object/0": {
+            "n": 2,
+            "successes": 1,
+            "episodes": [
+              {
+                "seed": 100000,
+                "success": false
+              },
+              {
+                "seed": 100001,
+                "success": true
+              }
+            ]
+          }
+        }
+      }
+    }
   },
-  "done": {},
   "wait_until": null,
   "log": [
     {
@@ -42,6 +59,10 @@
     {
       "t": "2026-12-17 13:47 UTC",
       "msg": "Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0-t2, up to 1.4 h)."
+    },
+    {
+      "t": "2026-12-17 13:57 UTC",
+      "msg": "Finished smoke: {\"success_rate\": 0.5, \"per_task\": {\"libero_object/0\": {\"n\": 2, \"successes\": 1, \"episodes\": [{\"seed\": 100000, \"success\": false}, {\"seed\": 100001, \"success\": true}]}}}"
     }
   ]
 }

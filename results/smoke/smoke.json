@@ -1,0 +1,100 @@
+{
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "cuda": true,
+  "lerobot": "0.7.1",
+  "gpu": "Tesla T4",
+  "lerobot/smolvla_base": {
+    "input_features": {
+      "observation.state": [
+        6
+      ],
+      "observation.images.camera1": [
+        3,
+        256,
+        256
+      ],
+      "observation.images.camera2": [
+        3,
+        256,
+        256
+      ],
+      "observation.images.camera3": [
+        3,
+        256,
+        256
+      ]
+    }
+  },
+  "HuggingFaceVLA/smolvla_libero": {
+    "input_features": {
+      "observation.images.image": [
+        3,
+        256,
+        256
+      ],
+      "observation.images.image2": [
+        3,
+        256,
+        256
+      ],
+      "observation.state": [
+        8
+      ]
+    }
+  },
+  "dataset_features": {
+    "observation.images.image": [
+      256,
+      256,
+      3
+    ],
+    "observation.images.image2": [
+      256,
+      256,
+      3
+    ],
+    "observation.state": [
+      8
+    ],
+    "action": [
+      7
+    ],
+    "timestamp": [
+      1
+    ],
+    "frame_index": [
+      1
+    ],
+    "episode_index": [
+      1
+    ],
+    "index": [
+      1
+    ],
+    "task_index": [
+      1
+    ]
+  },
+  "dataset_episodes": 1693,
+  "select_episodes_ok": false,
+  "smoke_eval": {
+    "success_rate": 0.5,
+    "per_task": {
+      "libero_object/0": {
+        "n": 2,
+        "successes": 1,
+        "episodes": [
+          {
+            "seed": 100000,
+            "success": false
+          },
+          {
+            "seed": 100001,
+            "success": true
+          }
+        ]
+      }
+    }
+  }
+}
