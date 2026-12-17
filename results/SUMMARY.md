@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 16:46 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 16:56 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -45,3 +45,11 @@ ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is 
 - 2026-12-17 14:01 UTC: Started baseline segment 0 on Kaggle (unichron/vla-rl-r2-baseline-s0, up to 4.0 h).
 - 2026-12-17 16:46 UTC: Finished baseline: {"success_rate": 0.775, "ci95": [0.7122575346140798, 0.8273771621308439]}
 - 2026-12-17 16:46 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0, up to 11.0 h).
+- 2026-12-17 16:56 UTC: sft segment 0 failed (lerobot-train exited 1:
+            'optimizer_weight_decay': 1e-10,
+            'output_features': {'action': {'shape': [6],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pad_language_to': 'max_length',
+            'prefix_length': 0,
+            ); retrying once.
+- 2026-12-17 16:56 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t1, up to 11.0 h).

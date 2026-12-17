@@ -1,0 +1,72 @@
+{
+  "pick up the alphabet soup and place it in the basket": [
+    813,
+    908,
+    1074,
+    1166,
+    1233
+  ],
+  "pick up the cream cheese and place it in the basket": [
+    856,
+    900,
+    1057,
+    1153,
+    1256
+  ],
+  "pick up the salad dressing and place it in the basket": [
+    822,
+    1007,
+    1019,
+    1051,
+    1101
+  ],
+  "pick up the bbq sauce and place it in the basket": [
+    867,
+    1125,
+    1135,
+    1230,
+    1235
+  ],
+  "pick up the ketchup and place it in the basket": [
+    815,
+    1066,
+    1082,
+    1156,
+    1195
+  ],
+  "pick up the tomato sauce and place it in the basket": [
+    864,
+    909,
+    1001,
+    1060,
+    1206
+  ],
+  "pick up the butter and place it in the basket": [
+    828,
+    914,
+    938,
+    1076,
+    1118
+  ],
+  "pick up the milk and place it in the basket": [
+    851,
+    957,
+    1033,
+    1053,
+    1248
+  ],
+  "pick up the chocolate pudding and place it in the basket": [
+    823,
+    834,
+    920,
+    949,
+    1234
+  ],
+  "pick up the orange juice and place it in the basket": [
+    837,
+    1139,
+    1159,
+    1218,
+    1227
+  ]
+}

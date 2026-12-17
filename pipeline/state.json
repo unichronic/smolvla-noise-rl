@@ -10,10 +10,10 @@
   "current": {
     "stage": "sft",
     "segment": 0,
-    "retry": 0,
-    "kernel": "unichron/vla-rl-r2-sft-s0",
+    "retry": 1,
+    "kernel": "unichron/vla-rl-r2-sft-s0-t1",
     "sources": [],
-    "pushed_at": 1797526005.1617963,
+    "pushed_at": 1797526579.9865327,
     "budget_hours": 11.0
   },
   "done": {
@@ -103,6 +103,14 @@
     {
       "t": "2026-12-17 16:46 UTC",
       "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-17 16:56 UTC",
+      "msg": "sft segment 0 failed (lerobot-train exited 1:\n            'optimizer_weight_decay': 1e-10,\n            'output_features': {'action': {'shape': [6],\n                                           'type': <FeatureType.ACTION: 'ACTION'>}},\n            'pad_language_to': 'max_length',\n            'prefix_length': 0,\n            ); retrying once."
+    },
+    {
+      "t": "2026-12-17 16:56 UTC",
+      "msg": "Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t1, up to 11.0 h)."
     }
   ]
 }
