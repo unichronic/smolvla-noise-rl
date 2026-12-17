@@ -10,11 +10,11 @@
   "eval_episodes_per_task": 20,
   "stages": [
     {"name": "smoke", "needs": [], "resumable": false, "est_hours": 0.7},
-    {"name": "baseline", "needs": [], "resumable": false, "est_hours": 2.0},
+    {"name": "baseline", "needs": [], "resumable": false, "est_hours": 3.5},
     {"name": "sft", "needs": [], "resumable": true, "est_hours": 11.0},
-    {"name": "eval_sft", "needs": ["sft"], "resumable": false, "est_hours": 2.0},
+    {"name": "eval_sft", "needs": ["sft"], "resumable": false, "est_hours": 3.5},
     {"name": "dsrl", "needs": ["sft"], "resumable": true, "est_hours": 11.0},
-    {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 2.0}
+    {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 3.5}
   ],
   "baseline": {
     "policy": "HuggingFaceVLA/smolvla_libero"

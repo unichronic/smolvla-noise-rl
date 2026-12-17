@@ -149,6 +149,27 @@ def stage_smoke(cfg, inputs, work, res, deadline):
     return {"finished": True, "metrics": info["smoke_eval"]}
 
 
+def partial_eval(log_path):
+    """Rebuild a score from the per-task lines ("[tag] suite/3: 7/20") of an eval cut off by the time limit."""
+    import math
+    import re
+    per = {}
+    try:
+        text = Path(log_path).read_text(errors="ignore")
+    except OSError:
+        return None
+    for m in re.finditer(r"\[\w+\] (\S+/\d+): (\d+)/(\d+)", text):
+        per[m.group(1)] = {"n": int(m.group(3)), "successes": int(m.group(2))}
+    n = sum(v["n"] for v in per.values())
+    if not n:
+        return None
+    k = sum(v["successes"] for v in per.values())
+    p, z = k / n, 1.96
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return {"success_rate": p, "ci95": [c - h, c + h], "per_task": per, "partial": True, "n": n}
+
+
 def _eval(cfg, policy, rename, tag, work, res, deadline, mode="eval_base", episodes=None, prep=None):
     out = work / tag
     out.mkdir(parents=True, exist_ok=True)
@@ -157,6 +178,10 @@ def _eval(cfg, policy, rename, tag, work, res, deadline, mode="eval_base", episo
     rc = run(dsrl_args(cfg, policy, out, mode, rename, episodes or cfg["eval_episodes_per_task"]), deadline, res / f"{tag}.log")
     name = "eval_base.json" if mode == "eval_base" else "eval_agent.json"
     if rc != 0 or not (out / name).exists():
+        partial = partial_eval(res / f"{tag}.log")
+        if rc == -9 and partial:  # ran out of time: keep the tasks that finished
+            (res / f"{tag}.json").write_text(json.dumps(partial, indent=2))
+            return {"finished": True, "metrics": {k: partial[k] for k in ("success_rate", "ci95", "partial", "n")}}
         raise RuntimeError(f"{tag} failed (exit {rc}):\n" + tail(res / f"{tag}.log"))
     shutil.copy(out / name, res / f"{tag}.json")
     s = json.loads((out / name).read_text())
