@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-17 17:00 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-17 17:02 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -10,7 +10,6 @@ Updated 2026-12-17 17:00 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-17 12:43 UTC: Started smoke segment 0 on Kaggle (unichron/vla-rl-r1-smoke-s0, up to 11.0 h).
 - 2026-12-17 13:39 UTC: smoke segment 0 failed (inspect failed:
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate l); retrying once.
@@ -91,3 +90,4 @@ ValueError: Policy type 'smolvla' (from config.json of lerobot/smolvla_base) is 
  'save_freq': 1000,
  'schedule
 - 2026-12-17 17:00 UTC: Resumed.
+- 2026-12-17 17:02 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t2, up to 11.0 h).
