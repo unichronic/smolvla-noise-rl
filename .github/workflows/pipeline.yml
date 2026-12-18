@@ -9,7 +9,7 @@ name: pipeline
 
 on:
   schedule:
-    - cron: "17 * * * *" # hourly check on the running Kaggle session
+    - cron: "7,37 * * * *" # check the running Kaggle session every 30 min (GitHub often skips slots)
   workflow_dispatch:
     inputs:
       command:
