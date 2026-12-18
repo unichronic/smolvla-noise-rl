@@ -1,0 +1,12 @@
+{
+  "stage": "sft",
+  "segment": 1,
+  "started": 1797582050.3615665,
+  "finished": false,
+  "metrics": {
+    "step": 11000,
+    "target_steps": 20000
+  },
+  "ok": true,
+  "hours": 10.57
+}
