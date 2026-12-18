@@ -1,0 +1,5 @@
+[entry 19:57:24] $ apt-get install -y -q libegl1 libgl1 libglib2.0-0 ffmpeg > /dev/null 2>&1 || true
+[entry 19:57:27] $ /usr/bin/python3 -m pip install -q -r /tmp/vla-code/requirements.txt
+[entry 19:58:06] inputs: {'sft': '/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s1'}
+[entry 19:58:06] $ /usr/bin/python3 /tmp/vla-code/pipeline/run_stage.py --stage sft --segment 2 --work /kaggle/working --inputs {"sft": "/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s1"} --deadline_hours 5.538
+[entry 21:53:22] done, exit 0

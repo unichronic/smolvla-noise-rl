@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-18 20:45 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-18 21:59 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -10,14 +10,6 @@ Updated 2026-12-18 20:45 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-17 16:56 UTC: sft segment 0 failed (lerobot-train exited 1:
-            'optimizer_weight_decay': 1e-10,
-            'output_features': {'action': {'shape': [6],
-                                           'type': <FeatureType.ACTION: 'ACTION'>}},
-            'pad_language_to': 'max_length',
-            'prefix_length': 0,
-            ); retrying once.
-- 2026-12-17 16:56 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t1, up to 11.0 h).
 - 2026-12-17 16:58 UTC: sft failed: lerobot-train exited 1:
             'optimizer_weight_decay': 1e-10,
             'output_features': {'action': {'shape': [6],
@@ -120,3 +112,5 @@ Traceback (most recent call last):
 - 2026-12-18 08:20 UTC: Started sft segment 1 on Kaggle (unichron/vla-rl-r2-sft-s1, up to 11.0 h).
 - 2026-12-18 19:56 UTC: sft segment 1 ended at {"step": 11000, "target_steps": 20000}; continuing.
 - 2026-12-18 19:56 UTC: Started sft segment 2 on Kaggle (unichron/vla-rl-r2-sft-s2, up to 5.5 h).
+- 2026-12-18 21:59 UTC: Finished sft: {"step": 12000, "target_steps": 12000}
+- 2026-12-18 21:59 UTC: Started eval_sft segment 0 on Kaggle (unichron/vla-rl-r2-eval-sft-s0, up to 3.6 h).
