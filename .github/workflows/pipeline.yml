@@ -45,8 +45,8 @@ jobs:
           import json, os, time, pathlib
           p = pathlib.Path("pipeline/state.json")
           s = json.loads(p.read_text()) if p.exists() else {}
-          idle = (not s.get("current") and not s.get("queue")) or s.get("paused") \
-              or (s.get("wait_until") and time.time() < s["wait_until"])
+          # While waiting for Kaggle quota the tick still runs: it imports results from a Colab run.
+          idle = (not s.get("current") and not s.get("queue")) or s.get("paused")
           skip = os.environ["CMD"] == "tick" and bool(idle)
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"skip={'true' if skip else 'false'}\n")

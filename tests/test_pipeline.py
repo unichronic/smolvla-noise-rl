@@ -133,3 +133,51 @@ def test_latest_checkpoint_and_deadline_kill(tmp_path):
     t0 = time.time()
     rc = run_stage.run([sys.executable, "-c", "import time; time.sleep(300)"], deadline=time.time() - 1, log_file=tmp_path / "l.txt")
     assert rc == -9 and time.time() - t0 < 200
+
+
+def _colab_upload(dest, stage, inputs, metrics):
+    """What pipeline/colab_runner.py puts in the Kaggle dataset."""
+    r = dest / "results" / stage
+    r.mkdir(parents=True)
+    (r / f"{stage}.json").write_text(json.dumps({"success_rate": 0.9, "ci95": [0.85, 0.94]}))
+    with tarfile.open(dest / "results.tar.gz", "w:gz") as t:
+        t.add(r, arcname=f"results/{stage}")
+    (dest / "colab_status.json").write_text(json.dumps(
+        {"stage": stage, "ok": True, "finished": True, "metrics": metrics, "inputs": inputs}))
+
+
+def test_imports_colab_results_while_waiting_for_quota(repo):
+    plan = {"sft": [ok("sft", step=12000)], "eval_sft": [], "dsrl": [ok("dsrl")], "final_eval": [ok("final_eval")]}
+    k = FakeKaggle(plan)
+    drive(k, "--stages", "sft,eval_sft,dsrl,final_eval", ticks=0)
+    k.hours_left = 0.0  # Kaggle quota runs out: after the fine-tune, the next stage waits ...
+    orch.main(["tick"], client_factory=lambda: k)
+    st = orch.load_state()
+    assert st["done"]["sft"]["kernel"] == "shuv/vla-rl-r1-sft-s0"
+    assert st["queue"][0] == "eval_sft" and st.get("wait_until")
+    k.colab = None
+    k.colab_results = lambda path: (_colab_upload(Path(path), *k.colab), True)[1] if k.colab else False
+    assert "Waiting" in orch.main(["tick"], client_factory=lambda: k)
+    # ... a Colab run built on another fine-tune is ignored ...
+    k.colab = ("eval_sft", {"sft": "shuv/some-old-sft"}, {"success_rate": 0.9})
+    assert "Waiting" in orch.main(["tick"], client_factory=lambda: k)
+    # ... and one built on this run's fine-tune is taken, even while waiting for quota.
+    k.colab = ("eval_sft", {"sft": "shuv/vla-rl-r1-sft-s0"}, {"success_rate": 0.9})
+    assert "Imported eval_sft" in orch.main(["tick"], client_factory=lambda: k)
+    st = orch.load_state()
+    assert st["done"]["eval_sft"]["where"] == "colab" and "eval_sft" not in st["queue"]
+    assert (repo / "results" / "eval_sft" / "eval_sft.json").exists()
+    assert "90.0%" in (repo / "results" / "SUMMARY.md").read_text()
+
+
+def test_colab_notebook_builds_and_parses(tmp_path):
+    import subprocess
+    out = tmp_path / "nb.ipynb"
+    subprocess.run([sys.executable, str(Path(orch.ROOT) / "scripts" / "make_colab_notebook.py"), "--out", str(out)],
+                   check=True, capture_output=True)
+    nb = json.loads(out.read_text())
+    code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+    for c in code:
+        ast.parse("".join(c["source"]))
+    runner = "".join(code[1]["source"])
+    assert "__BUNDLE__" not in runner and "__KERNEL_PREFIX__" not in runner and 'KERNEL_PREFIX = "vla-rl"' in runner

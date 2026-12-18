@@ -38,6 +38,7 @@ CONFIG = ROOT / "pipeline" / "config.json"
 RESULTS = ROOT / "results"
 BUNDLE_PATHS = ["vla_rl", "scripts", "pipeline/run_stage.py", "pipeline/config.json", "requirements.txt"]
 RUNNING = {"QUEUED", "RUNNING", "NEW_SCRIPT", "CANCEL_REQUESTED"}
+COLAB_DATASET = "vla-rl-colab-results"  # pipeline/colab_runner.py uploads here
 OUTPUT_PATTERN = r"(status\.json|stage_output\.json|results/.*|\.json|\.txt|\.log)$"
 
 
@@ -83,7 +84,24 @@ class KaggleClient:
         return st, (getattr(r, "failure_message", "") or "")
 
     def output(self, kernel: str, path: str) -> None:
-        self.api.kernels_output(kernel, path, file_pattern=OUTPUT_PATTERN, force=True, quiet=True)
+        # kernels_output returns one page of the output listing per call; walk every page.
+        token = None
+        for _ in range(100):
+            r = self.api.kernels_output(kernel, path, file_pattern=OUTPUT_PATTERN, force=True, quiet=True,
+                                        page_token=token, page_size=100)
+            token = r[1] if isinstance(r, tuple) and len(r) > 1 else None
+            if not token:
+                break
+
+    def colab_results(self, path: str) -> bool:
+        """Download the private dataset a Colab run uploads its results to. False if there is none."""
+        try:
+            self.api.dataset_download_files(f"{self.user}/{COLAB_DATASET}", path=path, force=True, quiet=True,
+                                            unzip=True)
+            return True
+        except Exception as e:  # noqa: BLE001 - no Colab run yet is the normal case
+            print(f"no Colab results: {str(e)[:200]}")
+            return False
 
     def gpu_hours_left(self) -> tuple[float | None, float | None]:
         """(hours left this week, refresh time as unix seconds). (None, None) if the quota can't be read."""
@@ -173,7 +191,7 @@ def push_segment(state, cfg, client, stage: str, segment: int, retry: int, prev_
     budget = cfg["segment_hours"] if left is None else min(cfg["segment_hours"], left - 0.3)
     if not sc["resumable"]:  # one-shot stages get a cap near their estimate, so a hang can't burn a whole session
         budget = min(budget, max(1.0, 2 * sc["est_hours"]))
-    sources = [state["done"][n]["kernel"] for n in sc["needs"]]
+    sources = [state["done"][n]["kernel"] for n in sc["needs"] if state["done"][n].get("kernel")]
     if prev_kernel:
         sources.append(prev_kernel)
     slug = slug_for(cfg, state["run"], stage, segment, retry)
@@ -206,9 +224,49 @@ def collect(client, kernel: str, stage: str) -> dict | None:
         return json.loads(found[0].read_text()) if found else None
 
 
+def import_colab(state: dict, cfg: dict, client) -> str | None:
+    """Take a queued one-shot stage's results from a Colab run (see pipeline/colab_runner.py), if there are any.
+
+    The run is accepted only if it used the same input kernels this run finished with, so results from an
+    older fine-tune are never mixed in.
+    """
+    wanted = [n for n in state["queue"] if not stage_cfg(cfg, n)["resumable"]
+              and all(m in state["done"] for m in stage_cfg(cfg, n)["needs"])]
+    if not wanted or not hasattr(client, "colab_results"):
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        if not client.colab_results(d):
+            return None
+        marker = next(Path(d).rglob("colab_status.json"), None)
+        if marker is None:
+            return None
+        st = json.loads(marker.read_text())
+        stage = st.get("stage")
+        if stage not in wanted or not (st.get("ok") and st.get("finished")):
+            return None
+        need = {n: state["done"][n].get("kernel") for n in stage_cfg(cfg, stage)["needs"]}
+        if st.get("inputs") != need:
+            print(f"Colab results for {stage} used {st.get('inputs')}, this run has {need}; ignoring them.")
+            return None
+        tar = next(Path(d).rglob("results.tar.gz"), None)
+        if tar is None:
+            return None
+        with tarfile.open(tar) as t:
+            t.extractall(RESULTS.parent, filter="data") if sys.version_info >= (3, 12) else t.extractall(RESULTS.parent)
+    state["done"][stage] = {"kernel": None, "where": "colab", "finished_at": iso(now()), "segments": 1,
+                            "metrics": st.get("metrics")}
+    state["queue"].remove(stage)
+    note(state, f"Finished {stage} on Colab: {json.dumps(st.get('metrics'))}")
+    write_summary(state)
+    return f"Imported {stage} from Colab."
+
+
 def tick(state: dict, cfg: dict, client) -> str:
     if state["paused"]:
         return f"Paused: {state['pause_reason']}"
+    imported = import_colab(state, cfg, client)
+    if imported:
+        return imported
     if state.get("wait_until") and now() < state["wait_until"]:
         return f"Waiting for GPU quota until {iso(state['wait_until'])}."
 
@@ -327,8 +385,9 @@ def main(argv=None, client_factory=KaggleClient) -> str:
         msg += " " + tick(state, cfg, client_factory())
     else:
         idle = not state["current"] and not state["queue"]
-        if idle or state["paused"] or (state.get("wait_until") and now() < state["wait_until"]):
+        if idle or state["paused"]:
             msg = tick(state, cfg, None)  # no Kaggle call needed
+        # While waiting for quota the client is still needed: tick() looks for results from a Colab run.
         else:
             msg = tick(state, cfg, client_factory())
     save_state(state)
