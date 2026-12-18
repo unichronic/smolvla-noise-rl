@@ -1,49 +1,200 @@
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 177, in decode_dataclass
-    instance = origin(**init_args)
-  File "<string>", line 11, in __init__
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py", line 369, in __post_init__
-    raise ValueError(
-        f"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}."
-    )
-ValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.
+Training:  29%|██▉       | 5820/20000 [10:11:12<24:50:41,  6.31s/step]
+Training:  29%|██▉       | 5821/20000 [10:11:18<24:50:53,  6.31s/step]
+Training:  29%|██▉       | 5822/20000 [10:11:25<24:49:44,  6.30s/step]
+Training:  29%|██▉       | 5823/20000 [10:11:31<24:49:01,  6.30s/step]
+Training:  29%|██▉       | 5824/20000 [10:11:37<24:49:12,  6.30s/step]
+Training:  29%|██▉       | 5825/20000 [10:11:44<24:48:31,  6.30s/step]
+Training:  29%|██▉       | 5826/20000 [10:11:50<24:48:49,  6.30s/step]
+Training:  29%|██▉       | 5827/20000 [10:11:56<24:49:06,  6.30s/step]
+Training:  29%|██▉       | 5828/20000 [10:12:03<24:49:11,  6.30s/step]
+Training:  29%|██▉       | 5829/20000 [10:12:09<24:49:06,  6.30s/step]
+Training:  29%|██▉       | 5830/20000 [10:12:15<24:48:25,  6.30s/step]
+Training:  29%|██▉       | 5831/20000 [10:12:21<24:49:02,  6.31s/step]
+Training:  29%|██▉       | 5832/20000 [10:12:28<24:49:48,  6.31s/step]
+Training:  29%|██▉       | 5833/20000 [10:12:34<24:49:28,  6.31s/step]
+Training:  29%|██▉       | 5834/20000 [10:12:40<24:49:05,  6.31s/step]
+Training:  29%|██▉       | 5835/20000 [10:12:47<24:48:46,  6.31s/step]
+Training:  29%|██▉       | 5836/20000 [10:12:53<24:48:59,  6.31s/step]
+Training:  29%|██▉       | 5837/20000 [10:12:59<24:48:45,  6.31s/step]
+Training:  29%|██▉       | 5838/20000 [10:13:06<24:48:47,  6.31s/step]
+Training:  29%|██▉       | 5839/20000 [10:13:12<24:48:23,  6.31s/step]
+Training:  29%|██▉       | 5840/20000 [10:13:18<24:48:30,  6.31s/step]
+Training:  29%|██▉       | 5841/20000 [10:13:25<24:47:39,  6.30s/step]
+Training:  29%|██▉       | 5842/20000 [10:13:31<24:46:47,  6.30s/step]
+Training:  29%|██▉       | 5843/20000 [10:13:37<24:46:24,  6.30s/step]
+Training:  29%|██▉       | 5844/20000 [10:13:43<24:46:41,  6.30s/step]
+Training:  29%|██▉       | 5845/20000 [10:13:50<24:46:47,  6.30s/step]
+Training:  29%|██▉       | 5846/20000 [10:13:56<24:47:18,  6.30s/step]
+Training:  29%|██▉       | 5847/20000 [10:14:02<24:47:33,  6.31s/step]
+Training:  29%|██▉       | 5848/20000 [10:14:09<24:47:33,  6.31s/step]
+Training:  29%|██▉       | 5849/20000 [10:14:15<24:47:31,  6.31s/step]
+Training:  29%|██▉       | 5850/20000 [10:14:21<24:46:24,  6.30s/step]
+Training:  29%|██▉       | 5851/20000 [10:14:28<24:46:43,  6.30s/step]
+Training:  29%|██▉       | 5852/20000 [10:14:34<24:46:24,  6.30s/step]
+Training:  29%|██▉       | 5853/20000 [10:14:40<24:46:17,  6.30s/step]
+Training:  29%|██▉       | 5854/20000 [10:14:46<24:46:43,  6.31s/step]
+Training:  29%|██▉       | 5855/20000 [10:14:53<24:46:07,  6.30s/step]
+Training:  29%|██▉       | 5856/20000 [10:14:59<24:46:15,  6.30s/step]
+Training:  29%|██▉       | 5857/20000 [10:15:05<24:45:36,  6.30s/step]
+Training:  29%|██▉       | 5858/20000 [10:15:12<24:45:54,  6.30s/step]
+Training:  29%|██▉       | 5859/20000 [10:15:18<24:45:14,  6.30s/step]
+Training:  29%|██▉       | 5860/20000 [10:15:24<24:45:11,  6.30s/step]
+Training:  29%|██▉       | 5861/20000 [10:15:31<24:45:42,  6.30s/step]
+Training:  29%|██▉       | 5862/20000 [10:15:37<24:46:31,  6.31s/step]
+Training:  29%|██▉       | 5863/20000 [10:15:43<24:45:12,  6.30s/step]
+Training:  29%|██▉       | 5864/20000 [10:15:50<24:44:48,  6.30s/step]
+Training:  29%|██▉       | 5865/20000 [10:15:56<24:44:57,  6.30s/step]
+Training:  29%|██▉       | 5866/20000 [10:16:02<24:44:05,  6.30s/step]
+Training:  29%|██▉       | 5867/20000 [10:16:08<24:44:26,  6.30s/step]
+Training:  29%|██▉       | 5868/20000 [10:16:15<24:45:05,  6.31s/step]
+Training:  29%|██▉       | 5869/20000 [10:16:21<24:44:59,  6.31s/step]
+Training:  29%|██▉       | 5870/20000 [10:16:27<24:45:19,  6.31s/step]
+Training:  29%|██▉       | 5871/20000 [10:16:34<24:45:06,  6.31s/step]
+Training:  29%|██▉       | 5872/20000 [10:16:40<24:44:55,  6.31s/step]
+Training:  29%|██▉       | 5873/20000 [10:16:46<24:45:07,  6.31s/step]
+Training:  29%|██▉       | 5874/20000 [10:16:53<24:44:32,  6.31s/step]
+Training:  29%|██▉       | 5875/20000 [10:16:59<24:43:47,  6.30s/step]
+Training:  29%|██▉       | 5876/20000 [10:17:05<24:42:51,  6.30s/step]
+Training:  29%|██▉       | 5877/20000 [10:17:11<24:43:02,  6.30s/step]
+Training:  29%|██▉       | 5878/20000 [10:17:18<24:43:30,  6.30s/step]
+Training:  29%|██▉       | 5879/20000 [10:17:24<24:43:41,  6.30s/step]
+Training:  29%|██▉       | 5880/20000 [10:17:30<24:43:29,  6.30s/step]
+Training:  29%|██▉       | 5881/20000 [10:17:37<24:42:26,  6.30s/step]
+Training:  29%|██▉       | 5882/20000 [10:17:43<24:42:42,  6.30s/step]
+Training:  29%|██▉       | 5883/20000 [10:17:49<24:43:28,  6.31s/step]
+Training:  29%|██▉       | 5884/20000 [10:17:56<24:42:39,  6.30s/step]
+Training:  29%|██▉       | 5885/20000 [10:18:02<24:42:47,  6.30s/step]
+Training:  29%|██▉       | 5886/20000 [10:18:08<24:42:11,  6.30s/step]
+Training:  29%|██▉       | 5887/20000 [10:18:14<24:42:28,  6.30s/step]
+Training:  29%|██▉       | 5888/20000 [10:18:21<24:42:34,  6.30s/step]
+Training:  29%|██▉       | 5889/20000 [10:18:27<24:42:40,  6.30s/step]
+Training:  29%|██▉       | 5890/20000 [10:18:33<24:42:59,  6.31s/step]
+Training:  29%|██▉       | 5891/20000 [10:18:40<24:43:17,  6.31s/step]
+Training:  29%|██▉       | 5892/20000 [10:18:46<24:42:49,  6.31s/step]
+Training:  29%|██▉       | 5893/20000 [10:18:52<24:42:54,  6.31s/step]
+Training:  29%|██▉       | 5894/20000 [10:18:59<24:42:57,  6.31s/step]
+Training:  29%|██▉       | 5895/20000 [10:19:05<24:41:46,  6.30s/step]
+Training:  29%|██▉       | 5896/20000 [10:19:11<24:42:23,  6.31s/step]
+Training:  29%|██▉       | 5897/20000 [10:19:18<24:41:27,  6.30s/step]
+Training:  29%|██▉       | 5898/20000 [10:19:24<24:41:55,  6.31s/step]
+Training:  29%|██▉       | 5899/20000 [10:19:30<24:42:23,  6.31s/step]
+Training:  30%|██▉       | 5900/20000 [10:19:36<24:42:18,  6.31s/step]
+Training:  30%|██▉       | 5901/20000 [10:19:43<24:42:05,  6.31s/step]
+Training:  30%|██▉       | 5902/20000 [10:19:49<24:42:19,  6.31s/step]
+Training:  30%|██▉       | 5903/20000 [10:19:55<24:41:52,  6.31s/step]
+Training:  30%|██▉       | 5904/20000 [10:20:02<24:40:44,  6.30s/step]
+Training:  30%|██▉       | 5905/20000 [10:20:08<24:40:14,  6.30s/step]
+Training:  30%|██▉       | 5906/20000 [10:20:14<24:39:50,  6.30s/step]
+Training:  30%|██▉       | 5907/20000 [10:20:21<24:39:23,  6.30s/step]
+Training:  30%|██▉       | 5908/20000 [10:20:27<24:40:15,  6.30s/step]
+Training:  30%|██▉       | 5909/20000 [10:20:33<24:40:28,  6.30s/step]
+Training:  30%|██▉       | 5910/20000 [10:20:39<24:40:19,  6.30s/step]
+Training:  30%|██▉       | 5911/20000 [10:20:46<24:40:45,  6.31s/step]
+Training:  30%|██▉       | 5912/20000 [10:20:52<24:41:05,  6.31s/step]
+Training:  30%|██▉       | 5913/20000 [10:20:58<24:40:42,  6.31s/step]
+Training:  30%|██▉       | 5914/20000 [10:21:05<24:40:35,  6.31s/step]
+Training:  30%|██▉       | 5915/20000 [10:21:11<24:40:35,  6.31s/step]
+Training:  30%|██▉       | 5916/20000 [10:21:17<24:39:37,  6.30s/step]
+Training:  30%|██▉       | 5917/20000 [10:21:24<24:40:18,  6.31s/step]
+Training:  30%|██▉       | 5918/20000 [10:21:30<24:40:33,  6.31s/step]
+Training:  30%|██▉       | 5919/20000 [10:21:36<24:40:30,  6.31s/step]
+Training:  30%|██▉       | 5920/20000 [10:21:43<24:39:28,  6.30s/step]
+Training:  30%|██▉       | 5921/20000 [10:21:49<24:40:28,  6.31s/step]
+Training:  30%|██▉       | 5922/20000 [10:21:55<24:40:30,  6.31s/step]
+Training:  30%|██▉       | 5923/20000 [10:22:02<24:40:17,  6.31s/step]
+Training:  30%|██▉       | 5924/20000 [10:22:08<24:40:06,  6.31s/step]
+Training:  30%|██▉       | 5925/20000 [10:22:14<24:39:30,  6.31s/step]
+Training:  30%|██▉       | 5926/20000 [10:22:20<24:38:36,  6.30s/step]
+Training:  30%|██▉       | 5927/20000 [10:22:27<24:37:51,  6.30s/step]
+Training:  30%|██▉       | 5928/20000 [10:22:33<24:38:30,  6.30s/step]
+Training:  30%|██▉       | 5929/20000 [10:22:39<24:38:03,  6.30s/step]
+Training:  30%|██▉       | 5930/20000 [10:22:46<24:37:48,  6.30s/step]
+Training:  30%|██▉       | 5931/20000 [10:22:52<24:37:54,  6.30s/step]
+Training:  30%|██▉       | 5932/20000 [10:22:58<24:38:23,  6.31s/step]
+Training:  30%|██▉       | 5933/20000 [10:23:05<24:38:35,  6.31s/step]
+Training:  30%|██▉       | 5934/20000 [10:23:11<24:38:14,  6.31s/step]
+Training:  30%|██▉       | 5935/20000 [10:23:17<24:38:18,  6.31s/step]
+Training:  30%|██▉       | 5936/20000 [10:23:23<24:39:50,  6.31s/step]
+Training:  30%|██▉       | 5937/20000 [10:23:30<24:39:40,  6.31s/step]
+Training:  30%|██▉       | 5938/20000 [10:23:36<24:39:40,  6.31s/step]
+Training:  30%|██▉       | 5939/20000 [10:23:42<24:39:00,  6.31s/step]
+Training:  30%|██▉       | 5940/20000 [10:23:49<24:38:53,  6.31s/step]
+Training:  30%|██▉       | 5941/20000 [10:23:55<24:37:48,  6.31s/step]
+Training:  30%|██▉       | 5942/20000 [10:24:01<24:38:51,  6.31s/step]
+Training:  30%|██▉       | 5943/20000 [10:24:08<24:38:31,  6.31s/step]
+Training:  30%|██▉       | 5944/20000 [10:24:14<24:38:28,  6.31s/step]
+Training:  30%|██▉       | 5945/20000 [10:24:20<24:39:11,  6.31s/step]
+Training:  30%|██▉       | 5946/20000 [10:24:27<24:38:27,  6.31s/step]
+Training:  30%|██▉       | 5947/20000 [10:24:33<24:38:24,  6.31s/step]
+Training:  30%|██▉       | 5948/20000 [10:24:39<24:38:28,  6.31s/step]
+Training:  30%|██▉       | 5949/20000 [10:24:46<24:38:17,  6.31s/step]
+Training:  30%|██▉       | 5950/20000 [10:24:52<24:37:23,  6.31s/step]
+Training:  30%|██▉       | 5951/20000 [10:24:58<24:38:44,  6.32s/step]
+Training:  30%|██▉       | 5952/20000 [10:25:04<24:38:08,  6.31s/step]
+Training:  30%|██▉       | 5953/20000 [10:25:11<24:37:10,  6.31s/step]
+Training:  30%|██▉       | 5954/20000 [10:25:17<24:36:57,  6.31s/step]
+Training:  30%|██▉       | 5955/20000 [10:25:23<24:36:43,  6.31s/step]
+Training:  30%|██▉       | 5956/20000 [10:25:30<24:36:38,  6.31s/step]
+Training:  30%|██▉       | 5957/20000 [10:25:36<24:36:23,  6.31s/step]
+Training:  30%|██▉       | 5958/20000 [10:25:42<24:36:33,  6.31s/step]
+Training:  30%|██▉       | 5959/20000 [10:25:49<24:36:24,  6.31s/step]
+Training:  30%|██▉       | 5960/20000 [10:25:55<24:36:02,  6.31s/step]
+Training:  30%|██▉       | 5961/20000 [10:26:01<24:36:09,  6.31s/step]
+Training:  30%|██▉       | 5962/20000 [10:26:08<24:35:53,  6.31s/step]
+Training:  30%|██▉       | 5963/20000 [10:26:14<24:35:45,  6.31s/step]
+Training:  30%|██▉       | 5964/20000 [10:26:20<24:35:56,  6.31s/step]
+Training:  30%|██▉       | 5965/20000 [10:26:26<24:35:53,  6.31s/step]
+Training:  30%|██▉       | 5966/20000 [10:26:33<24:35:27,  6.31s/step]
+Training:  30%|██▉       | 5967/20000 [10:26:39<24:35:30,  6.31s/step]
+Training:  30%|██▉       | 5968/20000 [10:26:45<24:34:57,  6.31s/step]
+Training:  30%|██▉       | 5969/20000 [10:26:52<24:33:57,  6.30s/step]
+Training:  30%|██▉       | 5970/20000 [10:26:58<24:34:53,  6.31s/step]
+Training:  30%|██▉       | 5971/20000 [10:27:04<24:35:23,  6.31s/step]
+Training:  30%|██▉       | 5972/20000 [10:27:11<24:35:32,  6.31s/step]
+Training:  30%|██▉       | 5973/20000 [10:27:17<24:35:29,  6.31s/step]
+Training:  30%|██▉       | 5974/20000 [10:27:23<24:34:57,  6.31s/step]
+Training:  30%|██▉       | 5975/20000 [10:27:30<24:34:44,  6.31s/step]
+Training:  30%|██▉       | 5976/20000 [10:27:36<24:33:58,  6.31s/step]
+Training:  30%|██▉       | 5977/20000 [10:27:42<24:34:24,  6.31s/step]
+Training:  30%|██▉       | 5978/20000 [10:27:48<24:35:13,  6.31s/step]
+Training:  30%|██▉       | 5979/20000 [10:27:55<24:34:59,  6.31s/step]
+Training:  30%|██▉       | 5980/20000 [10:27:56<18:38:11,  4.79s/step]
+Training:  30%|██▉       | 5981/20000 [10:28:03<20:37:29,  5.30s/step]
+Training:  30%|██▉       | 5982/20000 [10:28:09<21:47:39,  5.60s/step]
+Training:  30%|██▉       | 5983/20000 [10:28:15<22:37:55,  5.81s/step]
+Training:  30%|██▉       | 5984/20000 [10:28:21<23:12:25,  5.96s/step]
+Training:  30%|██▉       | 5985/20000 [10:28:28<23:36:50,  6.07s/step]
+Training:  30%|██▉       | 5986/20000 [10:28:34<23:53:56,  6.14s/step]
+Training:  30%|██▉       | 5987/20000 [10:28:40<24:05:43,  6.19s/step]
+Training:  30%|██▉       | 5988/20000 [10:28:47<24:13:45,  6.23s/step]
+Training:  30%|██▉       | 5989/20000 [10:28:53<24:19:31,  6.25s/step]
+Training:  30%|██▉       | 5990/20000 [10:28:59<24:23:34,  6.27s/step]
+Training:  30%|██▉       | 5991/20000 [10:29:06<24:26:15,  6.28s/step]
+Training:  30%|██▉       | 5992/20000 [10:29:12<24:28:32,  6.29s/step]
+Training:  30%|██▉       | 5993/20000 [10:29:18<24:30:06,  6.30s/step]
+Training:  30%|██▉       | 5994/20000 [10:29:25<24:31:27,  6.30s/step]
+Training:  30%|██▉       | 5995/20000 [10:29:31<24:31:39,  6.30s/step]
+Training:  30%|██▉       | 5996/20000 [10:29:37<24:31:33,  6.30s/step]
+Training:  30%|██▉       | 5997/20000 [10:29:43<24:31:44,  6.31s/step]
+Training:  30%|██▉       | 5998/20000 [10:29:50<24:31:45,  6.31s/step]
+Training:  30%|██▉       | 5999/20000 [10:29:56<24:31:34,  6.31s/step]
+Training:  30%|███       | 6000/20000 [10:30:02<24:31:06,  6.30s/step]INFO 2026-12-18 04:02:15 ot_train.py:887 step:6K smpl:96K ep:653 epch:13.07 loss:0.101 grdn:1.349 lr:8.1e-05 data_s:0.002 prep_s:0.003 updt_s:6.274 step_s:6.282 smp/s:3 mem_gb:5.80 losses_after_forward:0.131 losses_after_in_ep_bound:0.084 losses_after_rm_padding:0.084
+INFO 2026-12-18 04:02:15 ot_train.py:929 Checkpoint policy after step 6000
+INFO 2026-12-18 04:02:16 n/_torch.py:299 Model weights successfully saved to /kaggle/working/sft/checkpoints/006000/pretrained_model!
 
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "<frozen runpy>", line 203, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 1070, in <module>
-    main()
-    ~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py", line 1066, in main
-    train()
-    ~~~~~^^
-  File "/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py", line 465, in wrapper_inner
-    cfg = draccus.parse(
-        config_class=argtype,
-        config_path=config_path_cli or config_path,
-        args=cli_args,
-    )
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 220, in parse
-    return parser.parse_args(args)
-           ~~~~~~~~~~~~~~~~~^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 108, in parse_args
-    args, _ = self.parse_known_args(args, namespace, is_parse_args=True)
-              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 145, in parse_known_args
-    parsed_t = self._postprocessing(parsed_args)
-  File "/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py", line 189, in _postprocessing
-    cfg = decoding.decode(self.config_class, deflat_d)
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/registry_utils.py", line 81, in wrapper
-    return base_func(*args, **kw)
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 66, in decode
-    return get_decoding_fn(cls)(raw_value, ())  # type: ignore
-           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 153, in decode_dataclass
-    raise e
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 151, in decode_dataclass
-    field_value = get_decoding_fn(field_type)(raw_value, (*path, name))
-  File "/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py", line 179, in decode_dataclass
-    raise ParsingError(f"Couldn't instantiate class {stringify_type(cls)} using the given arguments.") from e
-draccus.utils.ParsingError: Couldn't instantiate class AcceleratorConfig using the given arguments.
+Training:  30%|███       | 6001/20000 [10:30:11<26:59:55,  6.94s/step]
+Training:  30%|███       | 6002/20000 [10:30:17<26:14:42,  6.75s/step]
+Training:  30%|███       | 6003/20000 [10:30:23<25:43:38,  6.62s/step]
+Training:  30%|███       | 6004/20000 [10:30:30<25:22:28,  6.53s/step]
+Training:  30%|███       | 6005/20000 [10:30:36<25:08:28,  6.47s/step]
+Training:  30%|███       | 6006/20000 [10:30:42<24:57:44,  6.42s/step]
+Training:  30%|███       | 6007/20000 [10:30:49<24:50:33,  6.39s/step]
+Training:  30%|███       | 6008/20000 [10:30:55<24:44:58,  6.37s/step]
+Training:  30%|███       | 6009/20000 [10:31:01<24:41:02,  6.35s/step]
+Training:  30%|███       | 6010/20000 [10:31:08<24:36:50,  6.33s/step]
+Training:  30%|███       | 6011/20000 [10:31:14<24:35:03,  6.33s/step]
+Training:  30%|███       | 6012/20000 [10:31:20<24:32:52,  6.32s/step]
+Training:  30%|███       | 6013/20000 [10:31:27<24:31:18,  6.31s/step]
+Training:  30%|███       | 6014/20000 [10:31:33<24:28:49,  6.30s/step]
+Training:  30%|███       | 6015/20000 [10:31:39<24:27:59,  6.30s/step]/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 14 leaked semaphore objects to clean up at shutdown: {'/mp-6r1fjxf1', '/mp-n2zh36lo', '/mp-ept7bqqs', '/mp-f_y8w__y', '/mp-39m8yamc', '/mp-eb3wm2fm', '/mp-4i6apg8u', '/mp-krso06jz', '/mp-nymbmore', '/mp-h3hzl3e5', '/mp-wglkocbe', '/mp-8qe_bue3', '/mp-qrm5gctq', '/mp-t7v5hptv'}
+  warnings.warn(

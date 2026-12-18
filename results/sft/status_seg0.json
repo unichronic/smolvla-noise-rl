@@ -1,9 +1,12 @@
 {
   "stage": "sft",
   "segment": 0,
-  "started": 1797527778.7505445,
-  "ok": false,
+  "started": 1797528595.7893584,
   "finished": false,
-  "error": "lerobot-train exited 1:\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 177, in decode_dataclass\n    instance = origin(**init_args)\n  File \"<string>\", line 11, in __init__\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/accelerator.py\", line 369, in __post_init__\n    raise ValueError(\n        f\"mixed_precision must be one of 'no', 'fp16', 'bf16', got {self.mixed_precision!r}.\"\n    )\nValueError: mixed_precision must be one of 'no', 'fp16', 'bf16', got 'False'.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1070, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/scripts/lerobot_train.py\", line 1066, in main\n    train()\n    ~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/lerobot/configs/parser.py\", line 465, in wrapper_inner\n    cfg = draccus.parse(\n        config_class=argtype,\n        config_path=config_path_cli or config_path,\n        args=cli_args,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 220, in parse\n    return parser.parse_args(args)\n           ~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 108, in parse_args\n    args, _ = self.parse_known_args(args, namespace, is_parse_args=True)\n              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 145, in parse_known_args\n    parsed_t = self._postprocessing(parsed_args)\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/argparsing.py\", line 189, in _postprocessing\n    cfg = decoding.decode(self.config_class, deflat_d)\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/registry_utils.py\", line 81, in wrapper\n    return base_func(*args, **kw)\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 66, in decode\n    return get_decoding_fn(cls)(raw_value, ())  # type: ignore\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 153, in decode_dataclass\n    raise e\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 151, in decode_dataclass\n    field_value = get_decoding_fn(field_type)(raw_value, (*path, name))\n  File \"/usr/local/lib/python3.13/dist-packages/draccus/parsers/decoding.py\", line 179, in decode_dataclass\n    raise ParsingError(f\"Couldn't instantiate class {stringify_type(cls)} using the given arguments.\") from e\ndraccus.utils.ParsingError: Couldn't instantiate class AcceleratorConfig using the given arguments.\n",
-  "hours": 0.02
+  "metrics": {
+    "step": 6000,
+    "target_steps": 20000
+  },
+  "ok": true,
+  "hours": 10.57
 }
