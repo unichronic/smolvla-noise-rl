@@ -35,7 +35,7 @@ sends the results back to the pipeline, which marks the stage done on its next c
 
 CONFIG = """# Which stage to run: "eval_sft" (score the fine-tuned model) or "final_eval" (after the RL stage).
 STAGE = "eval_sft"
-# Colab may end a free session early; the stage keeps the tasks it finished if it runs out of time.
+# Colab can end a free session early. If that happens, nothing is sent back: run the notebook again.
 DEADLINE_HOURS = 8.0
 """
 
