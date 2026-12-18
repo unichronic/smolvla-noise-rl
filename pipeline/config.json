@@ -23,7 +23,7 @@
     "base_policy": "lerobot/smolvla_base",
     "dataset": "lerobot/libero",
     "demos_per_task": 5,
-    "steps": 20000,
+    "steps": 12000,
     "batch_size": 16,
     "save_freq": 1000,
     "num_workers": 2,

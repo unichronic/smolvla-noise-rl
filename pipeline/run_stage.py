@@ -211,8 +211,10 @@ def stage_sft(cfg, inputs, work, res, deadline):
             raise RuntimeError("resume requested but no checkpoint in the previous segment")
         dst = train_dir / "checkpoints" / ck.name
         shutil.copytree(ck, dst, dirs_exist_ok=True)
+        if int(ck.name) >= s["steps"]:  # the target was lowered below where training already is
+            return {"finished": True, "metrics": {"step": int(ck.name), "target_steps": s["steps"]}}
         cmd = [PY, "-m", "lerobot.scripts.lerobot_train", "--resume=true",
-               f"--config_path={dst / 'pretrained_model' / 'train_config.json'}"]
+               f"--config_path={dst / 'pretrained_model' / 'train_config.json'}", f"--steps={s['steps']}"]
     else:
         ep_file = res / "sft_episodes.json"
         p = subprocess.run([PY, "scripts/select_episodes.py", "--repo_id", s["dataset"], "--suite", cfg["suite"],
