@@ -1,54 +1,15 @@
 # Results
 
-Updated 2026-12-19 00:17 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-19 05:39 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
 | Released SmolVLA LIBERO model | 77.5% (95% CI 71.2–82.7%) |
-| Few-demo SFT (before RL) | not run yet |
+| Few-demo SFT (before RL) | 62.5% (95% CI 55.6–68.9%) |
 | Few-demo SFT + noise-steering RL | not run yet |
 
 ## Pipeline log
 
-- 2026-12-17 16:58 UTC: sft failed: lerobot-train exited 1:
-            'optimizer_weight_decay': 1e-10,
-            'output_features': {'action': {'shape': [6],
-                                           'type': <FeatureType.ACTION: 'ACTION'>}},
-            'pad_language_to': 'max_length',
-            'prefix_length': 0,
-            'pretrained_path': 'lerobot/smolvla_base',
-            'pretrained_revision': None,
-            'private': None,
-            'push_to_hub': False,
-            'repo_id': None,
-            'resize_imgs_with_padding': [512, 512],
-            'rtc_config': None,
-            'scheduler_decay_lr': 2.5e-06,
-            'scheduler_decay_steps': 30000,
-            'scheduler_warmup_steps': 1000,
-            'self_attn_every_n_layers': 2,
-            'tags': None,
-            'tokenizer_max_length': 48,
-            'train_expert_only': True,
-            'train_state_proj': True,
-            'trust_remote_code': False,
-            'type': 'smolvla',
-            'use_amp': False,
-            'use_cache': True,
-            'use_delta_joint_actions_aloha': False,
-            'use_peft': False,
-            'vlm_model_name': 'HuggingFaceTB/SmolVLM2-500M-Video-Instruct'},
- 'prefetch_factor': 4,
- 'rename_map': {'observation.images.image': 'observation.images.camera1',
-                'observation.images.image2': 'observation.images.camera2'},
- 'resume': False,
- 'reward_model': None,
- 'sample_weighting': None,
- 'save_checkpoint': True,
- 'save_checkpoint_to_hub': False,
- 'save_freq': 1000,
- 'schedule
-- 2026-12-17 17:00 UTC: Resumed.
 - 2026-12-17 17:02 UTC: Started sft segment 0 on Kaggle (unichron/vla-rl-r2-sft-s0-t2, up to 11.0 h).
 - 2026-12-17 17:12 UTC: sft failed: █▉ | 56/63 [00:03<00:00,  9.00it/s]
 Fetching 63 files:  98%|█████████▊| 62/63 [00:03<00:00, 11.94it/s]
@@ -114,3 +75,5 @@ Traceback (most recent call last):
 - 2026-12-18 19:56 UTC: Started sft segment 2 on Kaggle (unichron/vla-rl-r2-sft-s2, up to 5.5 h).
 - 2026-12-18 21:59 UTC: Finished sft: {"step": 12000, "target_steps": 12000}
 - 2026-12-18 21:59 UTC: Started eval_sft segment 0 on Kaggle (unichron/vla-rl-r2-eval-sft-s0, up to 3.6 h).
+- 2026-12-19 05:39 UTC: Finished eval_sft: {"success_rate": 0.625, "ci95": [0.5561417515728713, 0.6891467469475485]}
+- 2026-12-19 05:39 UTC: Started dsrl segment 0 on Kaggle (unichron/vla-rl-r2-dsrl-s0, up to 11.0 h).

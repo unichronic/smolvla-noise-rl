@@ -1,0 +1,15 @@
+{
+  "stage": "eval_sft",
+  "segment": 0,
+  "started": 1797631270.1162026,
+  "finished": true,
+  "metrics": {
+    "success_rate": 0.625,
+    "ci95": [
+      0.5561417515728713,
+      0.6891467469475485
+    ]
+  },
+  "ok": true,
+  "hours": 3.17
+}
