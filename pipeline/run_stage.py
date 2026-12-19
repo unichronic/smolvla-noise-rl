@@ -288,13 +288,27 @@ def stage_dsrl(cfg, inputs, work, res, deadline):
             log("no checkpoint.pt in the previous segment; starting RL training from the beginning")
         else:
             shutil.copy(prev, out / "checkpoint.pt")
-    hours = max(0.5, (deadline - time.time() - MARGIN_S) / 3600)
-    extra = ["--iterations", str(d["iterations"]), "--warmup_iterations", str(d["warmup_iterations"]),
-             "--updates_per_iter", str(d["updates_per_iter"]), "--batch_size", str(d["batch_size"]),
-             "--eval_every", str(d["eval_every"]), "--max_hours", f"{hours:.2f}"]
     lf = res / "train.log"
-    rc = run(dsrl_args(cfg, str(sft_policy_dir(inputs)), out, "train", cfg["sft"]["rename_map"],
-                       d["eval_episodes_per_task"], extra), deadline + MARGIN_S / 2, lf)
+    # train_dsrl saves and exits every few iterations (its host RAM grows with each rollout); relaunch it,
+    # resuming from the checkpoint, until it finishes or this session runs out of time.
+    rc, launches, last_progress = 0, 0, None
+    while not (out / "train_done.json").exists() and time.time() < deadline - 10 * 60:
+        hours = max(0.2, (deadline - time.time() - MARGIN_S) / 3600)
+        extra = ["--iterations", str(d["iterations"]), "--warmup_iterations", str(d["warmup_iterations"]),
+                 "--updates_per_iter", str(d["updates_per_iter"]), "--batch_size", str(d["batch_size"]),
+                 "--eval_every", str(d["eval_every"]), "--iters_per_process", str(d.get("iters_per_process", 0)),
+                 "--max_hours", f"{hours:.2f}"]
+        rc = run(dsrl_args(cfg, str(sft_policy_dir(inputs)), out, "train", cfg["sft"]["rename_map"],
+                           d["eval_episodes_per_task"], extra), deadline + MARGIN_S / 2, lf)
+        launches += 1
+        if rc != 0:
+            break
+        progress = len(json.loads((out / "history.json").read_text())) if (out / "history.json").exists() else None
+        if progress == last_progress:  # exited cleanly without saving anything new: don't spin
+            log("train_dsrl exited without new progress; stopping this segment")
+            break
+        last_progress = progress
+    log(f"train_dsrl launched {launches} times, last exit {rc}")
     for f in out.glob("*.json"):
         shutil.copy(f, res / f.name)
     (res / "train_log_tail.txt").write_text(tail(lf, 200))

@@ -40,6 +40,7 @@
     "updates_per_iter": 64,
     "batch_size": 256,
     "eval_every": 100,
-    "eval_episodes_per_task": 10
+    "eval_episodes_per_task": 10,
+    "iters_per_process": 5
   }
 }

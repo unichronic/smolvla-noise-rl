@@ -75,6 +75,20 @@ def build(args):
     return envs, env_pre, env_post, policy, pre, post
 
 
+def free_memory() -> None:
+    """Collect cycles and hand freed heap back to the OS (glibc keeps it otherwise)."""
+    import ctypes
+    import gc
+
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except OSError:
+        pass
+
+
 def mem_stats() -> dict:
     """RAM and GPU memory in GB, logged every iteration so an out-of-memory kill can be traced."""
     out = {}
@@ -170,6 +184,9 @@ def main():
     p.add_argument("--eval_seed", type=int, default=100_000)
     p.add_argument("--train_seed", type=int, default=0)
     p.add_argument("--save_every", type=int, default=3, help="iterations; keep it small for 12-hour sessions")
+    p.add_argument("--iters_per_process", type=int, default=0,
+                   help="save and exit after this many iterations (0 = no limit); the caller relaunches to resume. "
+                        "Host RAM grows about 3 GB per training rollout, so a fresh process keeps it bounded.")
     p.add_argument("--max_hours", type=float, default=11.0, help="stop cleanly before a Kaggle/Colab session ends")
     args = p.parse_args()
 
@@ -220,6 +237,7 @@ def main():
     t_start = time.time()
     it = state["iteration"]
     history = state["history"]
+    done_here = 0
 
     while it < args.iterations:
         suite, task_id, env = task_list[it % len(task_list)]
@@ -256,8 +274,11 @@ def main():
             history.append({"iteration": it, "eval_success": summary["success_rate"], "ci95": summary["ci95"]})
             (out / f"eval_it{it}.json").write_text(json.dumps(summary, indent=2))
 
+        free_memory()
+        done_here += 1
         out_of_time = (time.time() - t_start) / 3600 > args.max_hours
-        if it % args.save_every == 0 or it >= args.iterations or out_of_time:
+        chunk_done = bool(args.iters_per_process) and done_here >= args.iters_per_process
+        if it % args.save_every == 0 or it >= args.iterations or out_of_time or chunk_done:
             tmp = out / "checkpoint.tmp"
             torch.save({"sac": sac.state_dict_full() if sac else None,
                         "buffer": buffer.state_dict() if buffer else None,
@@ -266,6 +287,9 @@ def main():
             (out / "history.json").write_text(json.dumps(history))
         if out_of_time:
             logging.info("Stopping before the session time limit; rerun the same command to resume.")
+            break
+        if chunk_done and it < args.iterations:
+            logging.info("Saved after %d iterations in this process; exiting so a fresh one resumes.", done_here)
             break
 
     if it >= args.iterations:

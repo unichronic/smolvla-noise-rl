@@ -198,3 +198,24 @@ def test_colab_notebook_builds_and_parses(tmp_path):
         ast.parse("".join(c["source"]))
     runner = "".join(code[1]["source"])
     assert "__BUNDLE__" not in runner and "__KERNEL_PREFIX__" not in runner and 'KERNEL_PREFIX = "vla-rl"' in runner
+
+
+def test_dsrl_stage_relaunches_until_done(tmp_path, monkeypatch):
+    """train_dsrl exits every few iterations; the stage relaunches it from the checkpoint until it is done."""
+    fake = tmp_path / "fake_train.py"
+    fake.write_text(
+        "import json, sys, pathlib\n"
+        "out = pathlib.Path(sys.argv[1])\n"
+        "h = json.loads((out / 'history.json').read_text()) if (out / 'history.json').exists() else []\n"
+        "h += [{'iteration': len(h) + i} for i in range(5)]\n"
+        "(out / 'history.json').write_text(json.dumps(h)); (out / 'checkpoint.pt').write_text('x')\n"
+        "if len(h) >= 15: (out / 'train_done.json').write_text('{}')\n")
+    monkeypatch.setattr(run_stage, "dsrl_args", lambda cfg, policy, out, *a, **k: [sys.executable, str(fake), str(out)])
+    monkeypatch.setattr(run_stage, "sft_policy_dir", lambda inputs: tmp_path)
+    cfg = {"dsrl": {"iterations": 15, "warmup_iterations": 2, "updates_per_iter": 1, "batch_size": 4,
+                    "eval_every": 0, "eval_episodes_per_task": 1, "iters_per_process": 5},
+           "sft": {"rename_map": {}}}
+    res = tmp_path / "res"
+    res.mkdir()
+    r = run_stage.stage_dsrl(cfg, {"sft": str(tmp_path)}, tmp_path / "work", res, time.time() + 3 * 3600)
+    assert r["finished"] and r["metrics"]["iteration"] == 15
