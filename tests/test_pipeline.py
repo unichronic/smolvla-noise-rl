@@ -74,10 +74,10 @@ def test_full_pipeline_with_resume_and_dependencies(repo):
     plan = {"smoke": [ok("smoke")], "baseline": [ok("baseline")],
             "sft": [ok("sft", False, step=8000), ok("sft", False, step=16000), ok("sft", step=20000)],
             "eval_sft": [ok("eval_sft")], "dsrl": [ok("dsrl", False, iteration=200), ok("dsrl")],
-            "final_eval": [ok("final_eval")]}
+            "final_eval": [ok("final_eval")], "dsrl_more": [ok("dsrl_more")], "final_eval_more": [ok("final_eval_more")]}
     k = FakeKaggle(plan)
     st = drive(k)
-    assert set(st["done"]) == {"smoke", "baseline", "sft", "eval_sft", "dsrl", "final_eval"}
+    assert set(st["done"]) == {"smoke", "baseline", "sft", "eval_sft", "dsrl", "final_eval", "dsrl_more", "final_eval_more"}
     assert not st["queue"] and st["current"] is None and not st["paused"]
     ids = [m["id"] for _, m, _ in k.pushed]
     assert ids[2:5] == ["shuv/vla-rl-r1-sft-s0", "shuv/vla-rl-r1-sft-s1", "shuv/vla-rl-r1-sft-s2"]
@@ -219,3 +219,25 @@ def test_dsrl_stage_relaunches_until_done(tmp_path, monkeypatch):
     res.mkdir()
     r = run_stage.stage_dsrl(cfg, {"sft": str(tmp_path)}, tmp_path / "work", res, time.time() + 3 * 3600)
     assert r["finished"] and r["metrics"]["iteration"] == 15
+
+
+def test_optional_more_training_runs_only_on_leftover_gpu_time(repo):
+    plan = {"sft": [ok("sft")], "dsrl": [ok("dsrl")], "final_eval": [ok("final_eval")],
+            "dsrl_more": [ok("dsrl_more", False, iteration=300), ok("dsrl_more")], "final_eval_more": [ok("final_eval_more")]}
+    # Enough GPU time: both extra stages run after the 200-round result.
+    k = FakeKaggle({**plan, "dsrl_more": list(plan["dsrl_more"])})
+    st = drive(k, "--stages", "sft,dsrl,final_eval,dsrl_more,final_eval_more", ticks=8)
+    assert {"final_eval", "dsrl_more", "final_eval_more"} <= set(st["done"])
+    assert [m["id"].split("-r1-")[1] for _, m, _ in k.pushed] == [
+        "sft-s0", "dsrl-s0", "final-eval-s0", "dsrl-more-s0", "dsrl-more-s1", "final-eval-more-s0"]
+
+
+def test_optional_more_training_is_skipped_without_gpu_time(repo):
+    k = FakeKaggle({"sft": [ok("sft")], "dsrl": [ok("dsrl")], "final_eval": [ok("final_eval")]})
+    drive(k, "--stages", "sft,dsrl,final_eval,dsrl_more,final_eval_more", ticks=2)  # final_eval started
+    k.hours_left = 1.0  # quota gone before the extra stages
+    for _ in range(3):
+        orch.main(["tick"], client_factory=lambda: k)
+    st = orch.load_state()
+    assert "final_eval" in st["done"] and not st["queue"] and not st["current"] and not st.get("wait_until")
+    assert "Skipped dsrl_more, final_eval_more" in " ".join(e["msg"] for e in st["log"])

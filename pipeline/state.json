@@ -3,7 +3,9 @@
   "paused": false,
   "pause_reason": "",
   "queue": [
-    "final_eval"
+    "final_eval",
+    "dsrl_more",
+    "final_eval_more"
   ],
   "current": {
     "stage": "dsrl",

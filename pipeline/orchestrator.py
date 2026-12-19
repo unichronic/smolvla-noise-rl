@@ -197,6 +197,19 @@ def push_segment(state, cfg, client, stage: str, segment: int, retry: int, prev_
     sc = stage_cfg(cfg, stage)
     left, refresh = client.gpu_hours_left()
     need = cfg["min_quota_hours"] if sc["resumable"] else sc["est_hours"] + 0.3
+    if left is not None and left < need and sc.get("optional"):
+        # Optional extra work runs only on GPU time left over this week; it never waits for a reset.
+        if prev_kernel:  # stopped partway: keep the progress so far as this stage's result
+            state["done"][stage] = {"kernel": prev_kernel, "finished_at": iso(now()), "segments": segment,
+                                    "metrics": {"stopped": "weekly GPU time used up"}}
+            state["current"] = None
+            note(state, f"{stage} stopped at the weekly GPU limit ({left:.1f} h left); keeping its progress.")
+        else:
+            dropped = [n for n in state["queue"] if n == stage or stage in stage_cfg(cfg, n)["needs"]]
+            state["queue"] = [n for n in state["queue"] if n not in dropped]
+            state["current"] = None
+            note(state, f"Skipped {', '.join(dropped)}: only {left:.1f} h of GPU time left this week.")
+        return _next(state, cfg, client)
     if left is not None and left < need:
         state["wait_until"] = refresh or now() + 6 * 3600
         return note(state, f"Waiting for GPU quota: {left:.1f} h left this week, {stage} needs {need:.1f} h. "
@@ -363,7 +376,11 @@ def write_summary(state: dict) -> None:
              "| Policy | Success rate |", "|---|---|",
              f"| Released SmolVLA LIBERO model | {_rate(RESULTS / 'baseline' / 'baseline.json')} |",
              f"| Few-demo SFT (before RL) | {_rate(RESULTS / 'eval_sft' / 'eval_sft.json')} |",
-             f"| Few-demo SFT + noise-steering RL | {_rate(RESULTS / 'final_eval' / 'final_eval.json')} |", ""]
+             f"| Few-demo SFT + noise-steering RL (200 rounds) | {_rate(RESULTS / 'final_eval' / 'final_eval.json')} |"]
+    if (RESULTS / "final_eval_more" / "final_eval_more.json").exists() or "final_eval_more" in state.get("queue", []):
+        lines.append(f"| Few-demo SFT + noise-steering RL (more rounds, if GPU time was left) | "
+                     f"{_rate(RESULTS / 'final_eval_more' / 'final_eval_more.json')} |")
+    lines.append("")
     if state.get("paused"):
         lines += [f"Pipeline paused: {state['pause_reason']}", ""]
     lines += ["## Pipeline log", ""] + [f"- {e['t']}: {e['msg']}" for e in state["log"][-15:]]

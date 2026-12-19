@@ -3,7 +3,7 @@
   "accelerator": "NvidiaTeslaT4",
   "segment_hours": 11.0,
   "min_quota_hours": 2.0,
-  "max_segments": 4,
+  "max_segments": 12,
   "max_retries": 1,
   "suite": "libero_object",
   "n_envs": 4,
@@ -14,7 +14,9 @@
     {"name": "sft", "needs": [], "resumable": true, "est_hours": 11.0},
     {"name": "eval_sft", "needs": ["sft"], "resumable": false, "est_hours": 3.5},
     {"name": "dsrl", "needs": ["sft"], "resumable": true, "est_hours": 11.0},
-    {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 3.5}
+    {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 3.5},
+    {"name": "dsrl_more", "needs": ["sft", "dsrl"], "resumable": true, "est_hours": 11.0, "optional": true},
+    {"name": "final_eval_more", "needs": ["sft", "dsrl_more"], "resumable": false, "est_hours": 3.5}
   ],
   "baseline": {
     "policy": "HuggingFaceVLA/smolvla_libero"
@@ -35,7 +37,8 @@
     "empty_cameras": 1
   },
   "dsrl": {
-    "iterations": 400,
+    "iterations": 200,
+    "more_iterations": 400,
     "warmup_iterations": 20,
     "updates_per_iter": 64,
     "batch_size": 256,

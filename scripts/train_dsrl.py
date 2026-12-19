@@ -269,7 +269,7 @@ def main():
         logging.info(json.dumps(row))
         it += 1
 
-        if args.eval_every and it % args.eval_every == 0 and sac is not None:
+        if args.eval_every and it % args.eval_every == 0 and it < args.iterations and sac is not None:
             summary = evaluate(envs, policy, procs, steerer, args, f"agent_it{it}")
             history.append({"iteration": it, "eval_success": summary["success_rate"], "ci95": summary["ci95"]})
             (out / f"eval_it{it}.json").write_text(json.dumps(summary, indent=2))

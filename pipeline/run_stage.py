@@ -278,12 +278,17 @@ def stage_eval_sft(cfg, inputs, work, res, deadline):
     return _eval(cfg, str(sft_policy_dir(inputs)), cfg["sft"]["rename_map"], "eval_sft", work, res, deadline)
 
 
-def stage_dsrl(cfg, inputs, work, res, deadline):
-    d = cfg["dsrl"]
-    out = work / "dsrl"
+def stage_dsrl(cfg, inputs, work, res, deadline, more=False):
+    d = dict(cfg["dsrl"])
+    if more:  # keep training the finished 200-round agent towards more_iterations
+        d["iterations"] = d["more_iterations"]
+    out = work / ("dsrl_more" if more else "dsrl")
     out.mkdir(parents=True, exist_ok=True)
-    if "dsrl" in inputs:
-        prev = next(Path(inputs["dsrl"]).rglob("checkpoint.pt"), None)
+    src = (inputs.get("dsrl_more") or inputs.get("dsrl")) if more else inputs.get("dsrl")
+    if more and src is None:
+        raise RuntimeError("dsrl_more needs the finished dsrl stage's checkpoint")
+    if src:
+        prev = next(Path(src).rglob("checkpoint.pt"), None)
         if prev is None:  # the previous segment died before its first save: start over rather than stall
             log("no checkpoint.pt in the previous segment; starting RL training from the beginning")
         else:
@@ -327,15 +332,25 @@ def stage_dsrl(cfg, inputs, work, res, deadline):
                         "last_eval": evals[-1] if evals else None}}
 
 
-def stage_final_eval(cfg, inputs, work, res, deadline):
-    ck = next(Path(inputs["dsrl"]).rglob("checkpoint.pt"), None)
+def stage_final_eval(cfg, inputs, work, res, deadline, more=False):
+    src = "dsrl_more" if more else "dsrl"
+    ck = next(Path(inputs[src]).rglob("checkpoint.pt"), None)
     if ck is None:
-        raise RuntimeError("no DSRL checkpoint.pt found")
-    return _eval(cfg, str(sft_policy_dir(inputs)), cfg["sft"]["rename_map"], "final_eval", work, res, deadline,
-                 mode="eval_agent", prep=lambda out: shutil.copy(ck, out / "checkpoint.pt"))
+        raise RuntimeError(f"no {src} checkpoint.pt found")
+    return _eval(cfg, str(sft_policy_dir(inputs)), cfg["sft"]["rename_map"], "final_eval_more" if more else "final_eval",
+                 work, res, deadline, mode="eval_agent", prep=lambda out: shutil.copy(ck, out / "checkpoint.pt"))
 
 
-STAGES = {f.__name__[6:]: f for f in [stage_smoke, stage_baseline, stage_sft, stage_eval_sft, stage_dsrl, stage_final_eval]}
+def stage_dsrl_more(cfg, inputs, work, res, deadline):
+    return stage_dsrl(cfg, inputs, work, res, deadline, more=True)
+
+
+def stage_final_eval_more(cfg, inputs, work, res, deadline):
+    return stage_final_eval(cfg, inputs, work, res, deadline, more=True)
+
+
+STAGES = {f.__name__[6:]: f for f in [stage_smoke, stage_baseline, stage_sft, stage_eval_sft, stage_dsrl, stage_final_eval,
+                                          stage_dsrl_more, stage_final_eval_more]}
 
 
 def main():
