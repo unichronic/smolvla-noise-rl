@@ -7,13 +7,14 @@
   ],
   "current": {
     "stage": "dsrl",
-    "segment": 0,
+    "segment": 1,
     "retry": 0,
-    "kernel": "unichron/vla-rl-r2-dsrl-s0",
+    "kernel": "unichron/vla-rl-r2-dsrl-s1",
     "sources": [
-      "unichron/vla-rl-r2-sft-s2"
+      "unichron/vla-rl-r2-sft-s2",
+      "unichron/vla-rl-r2-dsrl-s0"
     ],
-    "pushed_at": 1797658798.9561684,
+    "pushed_at": 1797681042.50299,
     "budget_hours": 11.0
   },
   "done": {
@@ -200,6 +201,14 @@
     {
       "t": "2026-12-19 05:39 UTC",
       "msg": "Started dsrl segment 0 on Kaggle (unichron/vla-rl-r2-dsrl-s0, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-19 11:50 UTC",
+      "msg": "dsrl segment 0 ended at {\"iteration\": 0, \"target_iterations\": 400, \"last_eval\": null}; continuing."
+    },
+    {
+      "t": "2026-12-19 11:50 UTC",
+      "msg": "Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1, up to 11.0 h)."
     }
   ]
 }
