@@ -133,6 +133,10 @@ def test_latest_checkpoint_and_deadline_kill(tmp_path):
     t0 = time.time()
     rc = run_stage.run([sys.executable, "-c", "import time; time.sleep(300)"], deadline=time.time() - 1, log_file=tmp_path / "l.txt")
     assert rc == -9 and time.time() - t0 < 200
+    # A kill before the deadline (e.g. the out-of-memory killer) is a crash, not a clean timeout.
+    rc = run_stage.run([sys.executable, "-c", "import os, signal; os.kill(os.getpid(), signal.SIGKILL)"],
+                       deadline=time.time() + 3600, log_file=tmp_path / "k.txt")
+    assert rc == run_stage.KILLED and "killed by signal 9" in (tmp_path / "k.txt").read_text()
 
 
 def _colab_upload(dest, stage, inputs, metrics):

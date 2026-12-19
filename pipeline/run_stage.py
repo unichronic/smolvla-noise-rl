@@ -73,7 +73,29 @@ def run(cmd: list[str], deadline: float | None = None, log_file: Path | None = N
             timer.cancel()
         if fh:
             fh.close()
-    return -9 if timed_out.is_set() else rc
+    if timed_out.is_set():
+        return -9
+    if rc < 0:
+        # Killed by a signal before our deadline: on Kaggle/Colab a SIGKILL like this is usually the
+        # out-of-memory killer. Report it as a crash (KILLED), never as a clean timeout.
+        msg = f"[run_stage] command killed by signal {-rc} before the deadline (often out of memory); {mem_info()}"
+        log(msg)
+        if log_file:
+            with open(log_file, "a") as f:
+                f.write(msg + "\n")
+        return KILLED
+    return rc
+
+
+KILLED = -1000
+
+
+def mem_info() -> str:
+    try:
+        m = {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo")}
+        return f"RAM available {m['MemAvailable'] / 1e6:.1f} of {m['MemTotal'] / 1e6:.1f} GB"
+    except Exception:  # noqa: BLE001
+        return "RAM unknown"
 
 
 def tail(path: Path, n: int = 80) -> str:
@@ -262,9 +284,10 @@ def stage_dsrl(cfg, inputs, work, res, deadline):
     out.mkdir(parents=True, exist_ok=True)
     if "dsrl" in inputs:
         prev = next(Path(inputs["dsrl"]).rglob("checkpoint.pt"), None)
-        if prev is None:
-            raise RuntimeError("resume requested but no checkpoint.pt in the previous segment")
-        shutil.copy(prev, out / "checkpoint.pt")
+        if prev is None:  # the previous segment died before its first save: start over rather than stall
+            log("no checkpoint.pt in the previous segment; starting RL training from the beginning")
+        else:
+            shutil.copy(prev, out / "checkpoint.pt")
     hours = max(0.5, (deadline - time.time() - MARGIN_S) / 3600)
     extra = ["--iterations", str(d["iterations"]), "--warmup_iterations", str(d["warmup_iterations"]),
              "--updates_per_iter", str(d["updates_per_iter"]), "--batch_size", str(d["batch_size"]),
@@ -275,10 +298,15 @@ def stage_dsrl(cfg, inputs, work, res, deadline):
     for f in out.glob("*.json"):
         shutil.copy(f, res / f.name)
     (res / "train_log_tail.txt").write_text(tail(lf, 200))
-    if rc not in (0, -9):
-        raise RuntimeError(f"train_dsrl exited {rc}:\n" + tail(lf))
     hist = json.loads((out / "history.json").read_text()) if (out / "history.json").exists() else []
     it = max([h["iteration"] for h in hist], default=-1) + 1
+    saved = (out / "checkpoint.pt").exists()
+    if rc == KILLED and not (saved and it > 0):
+        raise RuntimeError("train_dsrl was killed before saving any progress (often out of memory):\n" + tail(lf))
+    if rc not in (0, -9, KILLED):
+        raise RuntimeError(f"train_dsrl exited {rc}:\n" + tail(lf))
+    if not saved and not (out / "train_done.json").exists():
+        raise RuntimeError(f"train_dsrl exited {rc} without saving a checkpoint:\n" + tail(lf))
     evals = [h for h in hist if "eval_success" in h]
     return {"finished": (out / "train_done.json").exists(),
             "metrics": {"iteration": it, "target_iterations": d["iterations"],

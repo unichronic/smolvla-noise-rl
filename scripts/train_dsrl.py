@@ -75,6 +75,20 @@ def build(args):
     return envs, env_pre, env_post, policy, pre, post
 
 
+def mem_stats() -> dict:
+    """RAM and GPU memory in GB, logged every iteration so an out-of-memory kill can be traced."""
+    out = {}
+    try:
+        m = {l.split(":")[0]: int(l.split()[1]) for l in open("/proc/meminfo")}
+        out["ram_avail_gb"] = round(m["MemAvailable"] / 1e6, 2)
+        out["rss_gb"] = round(int(next(l.split()[1] for l in open("/proc/self/status") if l.startswith("VmRSS"))) / 1e6, 2)
+    except Exception:  # noqa: BLE001
+        pass
+    if torch.cuda.is_available():
+        out["gpu_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
+    return out
+
+
 def run_rollout(env, policy, procs, seeds, amp: bool, device: str):
     from lerobot.scripts.lerobot_eval import rollout
 
@@ -155,7 +169,7 @@ def main():
     p.add_argument("--episodes_per_task", type=int, default=10)
     p.add_argument("--eval_seed", type=int, default=100_000)
     p.add_argument("--train_seed", type=int, default=0)
-    p.add_argument("--save_every", type=int, default=10, help="iterations; keep it small for 12-hour sessions")
+    p.add_argument("--save_every", type=int, default=3, help="iterations; keep it small for 12-hour sessions")
     p.add_argument("--max_hours", type=float, default=11.0, help="stop cleanly before a Kaggle/Colab session ends")
     args = p.parse_args()
 
@@ -232,7 +246,7 @@ def main():
 
         sr = float(episode_success(out_r).mean())
         row = {"iteration": it, "task": f"{suite}/{task_id}", "mode": steerer.cfg.mode, "train_success": sr,
-               "buffer": buffer.size if buffer else 0, **stats}
+               "buffer": buffer.size if buffer else 0, **mem_stats(), **stats}
         history.append(row)
         logging.info(json.dumps(row))
         it += 1
