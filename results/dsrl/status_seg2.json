@@ -1,0 +1,13 @@
+{
+  "stage": "dsrl",
+  "segment": 2,
+  "started": 1797701212.4887805,
+  "finished": false,
+  "metrics": {
+    "iteration": 12,
+    "target_iterations": 400,
+    "last_eval": null
+  },
+  "ok": true,
+  "hours": 0.53
+}
