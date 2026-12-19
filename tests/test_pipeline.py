@@ -104,6 +104,19 @@ def test_failure_retries_once_then_pauses_and_resume_retries(repo):
     assert "smoke" in st["done"] and not st["paused"]
 
 
+def test_failure_after_a_code_fix_retries_with_the_new_code(repo, monkeypatch):
+    bad = {"stage": "smoke", "ok": False, "finished": False, "error": "old bug"}
+    k = FakeKaggle({"smoke": [bad, bad, ok("smoke")]})
+    drive(k, "--stages", "smoke", ticks=0)
+    orch.main(["tick"], client_factory=lambda: k)  # first failure: the normal retry
+    monkeypatch.setattr(orch, "code_hash", lambda: "fixed")  # a fix is pushed while the retry runs
+    orch.main(["tick"], client_factory=lambda: k)  # retry fails on the old code: try once more, no pause
+    st = orch.load_state()
+    assert not st["paused"] and st["current"]["kernel"] == "shuv/vla-rl-r1-smoke-s0-t2"
+    orch.main(["tick"], client_factory=lambda: k)
+    assert "smoke" in orch.load_state()["done"]
+
+
 def test_waits_for_quota(repo):
     k = FakeKaggle({"baseline": [ok("baseline")]}, hours_left=1.0)
     st = drive(k, "--stages", "baseline", ticks=2)

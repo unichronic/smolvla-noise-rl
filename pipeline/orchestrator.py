@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -156,6 +157,18 @@ def bundle_b64() -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def code_hash() -> str:
+    """Hash of the code a kernel runs (file contents only, so a fresh checkout hashes the same)."""
+    h = hashlib.sha256()
+    for rel in BUNDLE_PATHS:
+        p = ROOT / rel
+        files = sorted(f for f in p.rglob("*") if f.is_file() and "__pycache__" not in f.parts) if p.is_dir() else [p]
+        for f in files:
+            if f.exists():
+                h.update(str(f.relative_to(ROOT)).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()[:16]
+
+
 def slug_for(cfg: dict, run: int, stage: str, segment: int, retry: int) -> str:
     s = f"{cfg['kernel_prefix']}-r{run}-{stage}-s{segment}" + (f"-t{retry}" if retry else "")
     return re.sub(r"[^a-z0-9-]", "-", s.lower())
@@ -204,7 +217,8 @@ def push_segment(state, cfg, client, stage: str, segment: int, retry: int, prev_
         state["pause_reason"] = f"Kaggle refused to start {kernel}: {err}"
         return note(state, state["pause_reason"])
     state["current"] = {"stage": stage, "segment": segment, "retry": retry, "kernel": kernel,
-                        "sources": sources, "pushed_at": now(), "budget_hours": round(budget, 2)}
+                        "sources": sources, "pushed_at": now(), "budget_hours": round(budget, 2),
+                        "code": code_hash()}
     state["wait_until"] = None
     return note(state, f"Started {stage} segment {segment} on Kaggle ({kernel}, up to {budget:.1f} h).")
 
@@ -302,6 +316,11 @@ def tick(state: dict, cfg: dict, client) -> str:
         err = status.get("error", "unknown error")
         if cur["retry"] < cfg["max_retries"]:
             note(state, f"{cur['stage']} segment {cur['segment']} failed ({err[:300]}); retrying once.")
+            prev = cur["sources"][-1] if cur["segment"] > 0 else None
+            return push_segment(state, cfg, client, cur["stage"], cur["segment"], cur["retry"] + 1, prev)
+        if cur.get("code") != code_hash():  # a fix landed after this kernel started: try once more with it
+            note(state, f"{cur['stage']} segment {cur['segment']} failed ({err[:300]}); "
+                        "the code changed since it started, so retrying with the new code.")
             prev = cur["sources"][-1] if cur["segment"] > 0 else None
             return push_segment(state, cfg, client, cur["stage"], cur["segment"], cur["retry"] + 1, prev)
         state["paused"] = True
