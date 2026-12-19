@@ -1,9 +1,13 @@
 {
   "stage": "dsrl",
   "segment": 1,
-  "started": 1797685581.8597336,
-  "ok": false,
+  "started": 1797687301.1410043,
   "finished": false,
-  "error": "resume requested but no checkpoint.pt in the previous segment",
-  "hours": 0.0
+  "metrics": {
+    "iteration": 6,
+    "target_iterations": 400,
+    "last_eval": null
+  },
+  "ok": true,
+  "hours": 0.52
 }

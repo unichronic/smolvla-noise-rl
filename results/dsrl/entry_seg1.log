@@ -1,5 +1,5 @@
-[entry 13:05:38] $ apt-get install -y -q libegl1 libgl1 libglib2.0-0 ffmpeg > /dev/null 2>&1 || true
-[entry 13:05:41] $ /usr/bin/python3 -m pip install -q -r /tmp/vla-code/requirements.txt
-[entry 13:06:21] inputs: {'sft': '/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s2', 'dsrl': '/kaggle/input/notebooks/unichron/vla-rl-r2-dsrl-s0'}
-[entry 13:06:21] $ /usr/bin/python3 /tmp/vla-code/pipeline/run_stage.py --stage dsrl --segment 1 --work /kaggle/working --inputs {"sft": "/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s2", "dsrl": "/kaggle/input/notebooks/unichron/vla-rl-r2-dsrl-s0"} --deadline_hours 10.988
-[entry 13:06:21] done, exit 1
+[entry 13:34:15] $ apt-get install -y -q libegl1 libgl1 libglib2.0-0 ffmpeg > /dev/null 2>&1 || true
+[entry 13:34:18] $ /usr/bin/python3 -m pip install -q -r /tmp/vla-code/requirements.txt
+[entry 13:35:01] inputs: {'dsrl': '/kaggle/input/notebooks/unichron/vla-rl-r2-dsrl-s0', 'sft': '/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s2'}
+[entry 13:35:01] $ /usr/bin/python3 /tmp/vla-code/pipeline/run_stage.py --stage dsrl --segment 1 --work /kaggle/working --inputs {"dsrl": "/kaggle/input/notebooks/unichron/vla-rl-r2-dsrl-s0", "sft": "/kaggle/input/notebooks/unichron/vla-rl-r2-sft-s2"} --deadline_hours 10.987
+[entry 14:06:23] done, exit 0
