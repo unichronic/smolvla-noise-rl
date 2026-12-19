@@ -1,0 +1,9 @@
+{
+  "stage": "dsrl",
+  "segment": 1,
+  "started": 1797682161.3770475,
+  "ok": false,
+  "finished": false,
+  "error": "resume requested but no checkpoint.pt in the previous segment",
+  "hours": 0.0
+}

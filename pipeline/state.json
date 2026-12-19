@@ -8,13 +8,13 @@
   "current": {
     "stage": "dsrl",
     "segment": 1,
-    "retry": 0,
-    "kernel": "unichron/vla-rl-r2-dsrl-s1",
+    "retry": 1,
+    "kernel": "unichron/vla-rl-r2-dsrl-s1-t1",
     "sources": [
       "unichron/vla-rl-r2-sft-s2",
       "unichron/vla-rl-r2-dsrl-s0"
     ],
-    "pushed_at": 1797681042.50299,
+    "pushed_at": 1797684224.4700482,
     "budget_hours": 11.0
   },
   "done": {
@@ -209,6 +209,14 @@
     {
       "t": "2026-12-19 11:50 UTC",
       "msg": "Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-19 12:43 UTC",
+      "msg": "dsrl segment 1 failed (resume requested but no checkpoint.pt in the previous segment); retrying once."
+    },
+    {
+      "t": "2026-12-19 12:43 UTC",
+      "msg": "Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1-t1, up to 11.0 h)."
     }
   ]
 }
