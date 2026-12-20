@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-20 02:16 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-20 08:41 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -11,8 +11,6 @@ Updated 2026-12-20 02:16 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-18 21:59 UTC: Started eval_sft segment 0 on Kaggle (unichron/vla-rl-r2-eval-sft-s0, up to 3.6 h).
-- 2026-12-19 05:39 UTC: Finished eval_sft: {"success_rate": 0.625, "ci95": [0.5561417515728713, 0.6891467469475485]}
 - 2026-12-19 05:39 UTC: Started dsrl segment 0 on Kaggle (unichron/vla-rl-r2-dsrl-s0, up to 11.0 h).
 - 2026-12-19 11:50 UTC: dsrl segment 0 ended at {"iteration": 0, "target_iterations": 400, "last_eval": null}; continuing.
 - 2026-12-19 11:50 UTC: Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1, up to 11.0 h).
@@ -26,3 +24,5 @@ Updated 2026-12-20 02:16 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 - 2026-12-19 18:03 UTC: Started dsrl segment 3 on Kaggle (unichron/vla-rl-r2-dsrl-s3, up to 11.0 h).
 - 2026-12-19 20:11 UTC: dsrl segment 3 ended at {"iteration": 18, "target_iterations": 400, "last_eval": null}; continuing.
 - 2026-12-19 20:11 UTC: Started dsrl segment 4 on Kaggle (unichron/vla-rl-r2-dsrl-s4, up to 11.0 h).
+- 2026-12-20 08:41 UTC: dsrl segment 4 ended at {"iteration": 146, "target_iterations": 200, "last_eval": {"iteration": 100, "eval_success": 0.68, "ci95": [0.5833719774632081, 0.7633098918454312]}}; continuing.
+- 2026-12-20 08:41 UTC: Started dsrl segment 5 on Kaggle (unichron/vla-rl-r2-dsrl-s5, up to 11.0 h).
