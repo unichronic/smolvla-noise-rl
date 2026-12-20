@@ -1,0 +1,15 @@
+{
+  "stage": "final_eval",
+  "segment": 0,
+  "started": 1797780947.6986992,
+  "finished": true,
+  "metrics": {
+    "success_rate": 0.735,
+    "ci95": [
+      0.6698229773344888,
+      0.7913193998839003
+    ]
+  },
+  "ok": true,
+  "hours": 2.68
+}
