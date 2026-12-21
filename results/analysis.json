@@ -1,0 +1,156 @@
+{
+  "policies": {
+    "released": {
+      "label": "Released SmolVLA-LIBERO",
+      "successes": 155,
+      "n": 200,
+      "rate": 0.775,
+      "ci95": [
+        0.7122575346140798,
+        0.8273771621308439
+      ]
+    },
+    "sft": {
+      "label": "5-demo SFT",
+      "successes": 125,
+      "n": 200,
+      "rate": 0.625,
+      "ci95": [
+        0.5561417515728713,
+        0.6891467469475485
+      ]
+    },
+    "rl200": {
+      "label": "SFT + DSRL, 200 rounds",
+      "successes": 147,
+      "n": 200,
+      "rate": 0.735,
+      "ci95": [
+        0.6698229773344888,
+        0.7913193998839003
+      ]
+    }
+  },
+  "per_task": [
+    {
+      "task": 0,
+      "name": "alphabet soup",
+      "released": 16,
+      "sft": 20,
+      "rl200": 19,
+      "fixed_by_rl": 0,
+      "broken_by_rl": 1,
+      "failed_by_all": 0
+    },
+    {
+      "task": 1,
+      "name": "cream cheese",
+      "released": 17,
+      "sft": 14,
+      "rl200": 19,
+      "fixed_by_rl": 6,
+      "broken_by_rl": 1,
+      "failed_by_all": 0
+    },
+    {
+      "task": 2,
+      "name": "salad dressing",
+      "released": 19,
+      "sft": 7,
+      "rl200": 17,
+      "fixed_by_rl": 10,
+      "broken_by_rl": 0,
+      "failed_by_all": 0
+    },
+    {
+      "task": 3,
+      "name": "bbq sauce",
+      "released": 15,
+      "sft": 1,
+      "rl200": 5,
+      "fixed_by_rl": 4,
+      "broken_by_rl": 0,
+      "failed_by_all": 5
+    },
+    {
+      "task": 4,
+      "name": "ketchup",
+      "released": 13,
+      "sft": 16,
+      "rl200": 15,
+      "fixed_by_rl": 1,
+      "broken_by_rl": 2,
+      "failed_by_all": 1
+    },
+    {
+      "task": 5,
+      "name": "tomato sauce",
+      "released": 16,
+      "sft": 10,
+      "rl200": 14,
+      "fixed_by_rl": 4,
+      "broken_by_rl": 0,
+      "failed_by_all": 1
+    },
+    {
+      "task": 6,
+      "name": "butter",
+      "released": 17,
+      "sft": 18,
+      "rl200": 18,
+      "fixed_by_rl": 1,
+      "broken_by_rl": 1,
+      "failed_by_all": 0
+    },
+    {
+      "task": 7,
+      "name": "milk",
+      "released": 9,
+      "sft": 8,
+      "rl200": 8,
+      "fixed_by_rl": 2,
+      "broken_by_rl": 2,
+      "failed_by_all": 4
+    },
+    {
+      "task": 8,
+      "name": "chocolate pudding",
+      "released": 17,
+      "sft": 19,
+      "rl200": 20,
+      "fixed_by_rl": 1,
+      "broken_by_rl": 0,
+      "failed_by_all": 0
+    },
+    {
+      "task": 9,
+      "name": "orange juice",
+      "released": 16,
+      "sft": 12,
+      "rl200": 12,
+      "fixed_by_rl": 1,
+      "broken_by_rl": 1,
+      "failed_by_all": 1
+    }
+  ],
+  "paired": {
+    "sft_vs_rl200": {
+      "only_sft": 8,
+      "only_rl200": 30,
+      "mcnemar_p": 0.0004719867429230362
+    },
+    "rl200_vs_released": {
+      "only_rl200": 30,
+      "only_released": 38,
+      "mcnemar_p": 0.39612484029702977
+    }
+  },
+  "checkpoints_same_seeds": {
+    "released": 79,
+    "sft": 58,
+    "rl200": 74,
+    "rl100": 68,
+    "rl300": 66,
+    "n": 100
+  }
+}
