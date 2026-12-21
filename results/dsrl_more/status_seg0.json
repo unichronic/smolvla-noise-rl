@@ -1,0 +1,20 @@
+{
+  "stage": "dsrl_more",
+  "segment": 0,
+  "started": 1797795196.4904208,
+  "finished": false,
+  "metrics": {
+    "iteration": 348,
+    "target_iterations": 400,
+    "last_eval": {
+      "iteration": 300,
+      "eval_success": 0.66,
+      "ci95": [
+        0.5627754565831095,
+        0.74538620502457
+      ]
+    }
+  },
+  "ok": true,
+  "hours": 10.59
+}

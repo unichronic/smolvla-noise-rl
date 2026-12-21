@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-21 01:57 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-21 07:12 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -11,9 +11,6 @@ Updated 2026-12-21 01:57 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-19 12:43 UTC: Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1-t1, up to 11.0 h).
-- 2026-12-19 13:08 UTC: dsrl segment 1 failed (resume requested but no checkpoint.pt in the previous segment); the code changed since it started, so retrying with the new code.
-- 2026-12-19 13:08 UTC: Started dsrl segment 1 on Kaggle (unichron/vla-rl-r2-dsrl-s1-t2, up to 11.0 h).
 - 2026-12-19 16:54 UTC: dsrl segment 1 ended at {"iteration": 6, "target_iterations": 400, "last_eval": null}; continuing.
 - 2026-12-19 16:54 UTC: Started dsrl segment 2 on Kaggle (unichron/vla-rl-r2-dsrl-s2, up to 11.0 h).
 - 2026-12-19 18:03 UTC: dsrl segment 2 ended at {"iteration": 12, "target_iterations": 400, "last_eval": null}; continuing.
@@ -26,3 +23,6 @@ Updated 2026-12-21 01:57 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 - 2026-12-20 15:11 UTC: Started final_eval segment 0 on Kaggle (unichron/vla-rl-r2-final-eval-s0, up to 7.0 h).
 - 2026-12-20 19:32 UTC: Finished final_eval: {"success_rate": 0.735, "ci95": [0.6698229773344888, 0.7913193998839003]}
 - 2026-12-20 19:32 UTC: Started dsrl_more segment 0 on Kaggle (unichron/vla-rl-r2-dsrl-more-s0, up to 11.0 h).
+- 2026-12-21 07:12 UTC: dsrl_more segment 0 ended at {"iteration": 348, "target_iterations": 400, "last_eval": {"iteration": 300, "eval_success": 0.66, "ci95": [0.5627754565831095, 0.74538620502457]}}; continuing.
+- 2026-12-21 07:12 UTC: dsrl_more stopped at the weekly GPU limit (0.7 h left); keeping its progress.
+- 2026-12-21 07:12 UTC: Waiting for GPU quota: 0.7 h left this week, final_eval_more needs 3.8 h. Trying again after 2026-12-26 00:00 UTC.

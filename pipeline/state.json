@@ -5,19 +5,7 @@
   "queue": [
     "final_eval_more"
   ],
-  "current": {
-    "stage": "dsrl_more",
-    "segment": 0,
-    "retry": 0,
-    "kernel": "unichron/vla-rl-r2-dsrl-more-s0",
-    "sources": [
-      "unichron/vla-rl-r2-sft-s2",
-      "unichron/vla-rl-r2-dsrl-s5"
-    ],
-    "pushed_at": 1797795137.3821232,
-    "budget_hours": 11.0,
-    "code": "bc82a65712bb62f5"
-  },
+  "current": null,
   "done": {
     "smoke": {
       "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
@@ -104,9 +92,17 @@
           0.7913193998839003
         ]
       }
+    },
+    "dsrl_more": {
+      "kernel": "unichron/vla-rl-r2-dsrl-more-s0",
+      "finished_at": "2026-12-21 07:12 UTC",
+      "segments": 1,
+      "metrics": {
+        "stopped": "weekly GPU time used up"
+      }
     }
   },
-  "wait_until": null,
+  "wait_until": 1798243200.0,
   "log": [
     {
       "t": "2026-12-17 12:43 UTC",
@@ -303,6 +299,18 @@
     {
       "t": "2026-12-20 19:32 UTC",
       "msg": "Started dsrl_more segment 0 on Kaggle (unichron/vla-rl-r2-dsrl-more-s0, up to 11.0 h)."
+    },
+    {
+      "t": "2026-12-21 07:12 UTC",
+      "msg": "dsrl_more segment 0 ended at {\"iteration\": 348, \"target_iterations\": 400, \"last_eval\": {\"iteration\": 300, \"eval_success\": 0.66, \"ci95\": [0.5627754565831095, 0.74538620502457]}}; continuing."
+    },
+    {
+      "t": "2026-12-21 07:12 UTC",
+      "msg": "dsrl_more stopped at the weekly GPU limit (0.7 h left); keeping its progress."
+    },
+    {
+      "t": "2026-12-21 07:12 UTC",
+      "msg": "Waiting for GPU quota: 0.7 h left this week, final_eval_more needs 3.8 h. Trying again after 2026-12-26 00:00 UTC."
     }
   ]
 }
