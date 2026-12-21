@@ -16,7 +16,8 @@
     {"name": "dsrl", "needs": ["sft"], "resumable": true, "est_hours": 11.0},
     {"name": "final_eval", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 3.5},
     {"name": "dsrl_more", "needs": ["sft", "dsrl"], "resumable": true, "est_hours": 11.0, "optional": true},
-    {"name": "final_eval_more", "needs": ["sft", "dsrl_more"], "resumable": false, "est_hours": 3.5}
+    {"name": "final_eval_more", "needs": ["sft", "dsrl_more"], "resumable": false, "est_hours": 3.5},
+    {"name": "videos", "needs": ["sft", "dsrl"], "resumable": false, "est_hours": 2.0}
   ],
   "baseline": {
     "policy": "HuggingFaceVLA/smolvla_libero"

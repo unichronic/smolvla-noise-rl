@@ -82,7 +82,7 @@ The fine-tune used 5 demos per task from the public `lerobot/libero` dataset, ch
 
 ## Limitations
 
-- **Outcomes only.** Each episode records success or failure, not video, step count or a failure type. The failure analysis above is per seed and per task; it can't yet say *why* an episode failed (missed grasp, dropped object, timeout). Replaying the 12 all-fail seeds with recording on is the next step.
+- **Outcomes only.** Each episode records success or failure, not video, step count or a failure type. The failure analysis above is per seed and per task; it can't yet say *why* an episode failed (missed grasp, dropped object, timeout). The `videos` stage, queued after the 348-round score, replays the 12 all-fail seeds on camera so the failures can be classified by eye.
 - **One suite, one RL seed.** Only LIBERO-Object, and one RL training run. Run-to-run variance of the RL itself isn't measured.
 - **One SFT size.** Only 5 demos per task. How the RL gain changes with the SFT policy's strength is untested.
 - **Simulation only.**

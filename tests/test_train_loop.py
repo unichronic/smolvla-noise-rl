@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,3 +62,30 @@ def test_train_eval_resume(tmp_path):
     agent = json.loads((tmp_path / "eval_agent.json").read_text())["success_rate"]
     assert 0.2 < base < 0.8  # random noise sign: about half
     assert agent > 0.9, (base, agent)
+
+
+def test_record_replays_spec_batches(tmp_path, monkeypatch):
+    """--mode record replays each listed batch with the trained agent and writes one clip per episode."""
+    pytest.importorskip("PIL")
+    run(tmp_path, "--mode", "train", "--iterations", "60", "--eval_every", "0")
+    calls = []
+
+    def fake_frames(env, policy, procs, seeds, amp, device):
+        out = fake_rollout(env, policy, procs, seeds, amp, device)
+        calls.append(list(seeds))
+        return out, torch.randint(0, 255, (len(seeds), T + 1, 16, 16, 3), dtype=torch.uint8).numpy(), 30
+
+    written = []
+    monkeypatch.setattr(train_dsrl, "run_rollout_frames", fake_frames)
+    monkeypatch.setattr(train_dsrl, "write_clip", lambda path, frames, fps: written.append((path.name, len(frames))))
+    spec = tmp_path / "spec.json"
+    spec.write_text(json.dumps({"clips": [{"task": 1, "batch_start": 101004, "steer": "agent", "why": ["x"]},
+                                          {"task": 0, "batch_start": 100000, "steer": "base", "why": []}]}))
+    run(tmp_path, "--mode", "record", "--record_spec", str(spec))
+    man = json.loads((tmp_path / "videos" / "manifest.json").read_text())
+    assert calls == [list(range(101004, 101012)), list(range(100000, 100008))]  # n_envs=8 in run()
+    assert len(man) == 16 and len(written) == 16
+    assert sum(m["success"] for m in man if m["steer"] == "agent") >= 7  # the trained agent solves the fake task
+    ok = next(m for m in man if m["success"])
+    assert ok["steps"] == 6 and dict(written)[ok["file"]] == 7  # clip ends one frame after the success step
+    assert (tmp_path / "videos" / ok["small"]).exists()

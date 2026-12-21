@@ -11,5 +11,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy pytest
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q numpy pytest pillow
       - run: python -m pytest tests -q

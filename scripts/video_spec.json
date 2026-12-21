@@ -1,0 +1,170 @@
+{
+ "eval_seed": 100000,
+ "n_envs": 4,
+ "all_fail": [
+  [
+   3,
+   103009
+  ],
+  [
+   3,
+   103010
+  ],
+  [
+   3,
+   103012
+  ],
+  [
+   3,
+   103015
+  ],
+  [
+   3,
+   103019
+  ],
+  [
+   4,
+   104018
+  ],
+  [
+   5,
+   105013
+  ],
+  [
+   7,
+   107001
+  ],
+  [
+   7,
+   107006
+  ],
+  [
+   7,
+   107010
+  ],
+  [
+   7,
+   107013
+  ],
+  [
+   9,
+   109003
+  ]
+ ],
+ "clips": [
+  {
+   "task": 0,
+   "batch_start": 100000,
+   "steer": "agent",
+   "why": [
+    "success:100000"
+   ]
+  },
+  {
+   "task": 2,
+   "batch_start": 102004,
+   "steer": "agent",
+   "why": [
+    "contrast:102005,102006,102007"
+   ]
+  },
+  {
+   "task": 2,
+   "batch_start": 102004,
+   "steer": "base",
+   "why": [
+    "contrast:102005,102006,102007"
+   ]
+  },
+  {
+   "task": 3,
+   "batch_start": 103008,
+   "steer": "agent",
+   "why": [
+    "all_fail:103009",
+    "all_fail:103010"
+   ]
+  },
+  {
+   "task": 3,
+   "batch_start": 103012,
+   "steer": "agent",
+   "why": [
+    "all_fail:103012",
+    "all_fail:103015"
+   ]
+  },
+  {
+   "task": 3,
+   "batch_start": 103016,
+   "steer": "agent",
+   "why": [
+    "all_fail:103019"
+   ]
+  },
+  {
+   "task": 4,
+   "batch_start": 104016,
+   "steer": "agent",
+   "why": [
+    "all_fail:104018"
+   ]
+  },
+  {
+   "task": 5,
+   "batch_start": 105012,
+   "steer": "agent",
+   "why": [
+    "all_fail:105013"
+   ]
+  },
+  {
+   "task": 7,
+   "batch_start": 107000,
+   "steer": "agent",
+   "why": [
+    "all_fail:107001"
+   ]
+  },
+  {
+   "task": 7,
+   "batch_start": 107004,
+   "steer": "agent",
+   "why": [
+    "all_fail:107006"
+   ]
+  },
+  {
+   "task": 7,
+   "batch_start": 107008,
+   "steer": "agent",
+   "why": [
+    "all_fail:107010"
+   ]
+  },
+  {
+   "task": 7,
+   "batch_start": 107012,
+   "steer": "agent",
+   "why": [
+    "all_fail:107013"
+   ]
+  },
+  {
+   "task": 8,
+   "batch_start": 108000,
+   "steer": "agent",
+   "why": [
+    "success:108000"
+   ]
+  },
+  {
+   "task": 9,
+   "batch_start": 109000,
+   "steer": "agent",
+   "why": [
+    "all_fail:109003"
+   ]
+  }
+ ]
+}

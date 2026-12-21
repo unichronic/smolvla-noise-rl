@@ -74,10 +74,12 @@ def test_full_pipeline_with_resume_and_dependencies(repo):
     plan = {"smoke": [ok("smoke")], "baseline": [ok("baseline")],
             "sft": [ok("sft", False, step=8000), ok("sft", False, step=16000), ok("sft", step=20000)],
             "eval_sft": [ok("eval_sft")], "dsrl": [ok("dsrl", False, iteration=200), ok("dsrl")],
-            "final_eval": [ok("final_eval")], "dsrl_more": [ok("dsrl_more")], "final_eval_more": [ok("final_eval_more")]}
+            "final_eval": [ok("final_eval")], "dsrl_more": [ok("dsrl_more")], "final_eval_more": [ok("final_eval_more")],
+            "videos": [ok("videos")]}
     k = FakeKaggle(plan)
     st = drive(k)
-    assert set(st["done"]) == {"smoke", "baseline", "sft", "eval_sft", "dsrl", "final_eval", "dsrl_more", "final_eval_more"}
+    assert set(st["done"]) == {"smoke", "baseline", "sft", "eval_sft", "dsrl", "final_eval", "dsrl_more", "final_eval_more",
+                               "videos"}
     assert not st["queue"] and st["current"] is None and not st["paused"]
     ids = [m["id"] for _, m, _ in k.pushed]
     assert ids[2:5] == ["shuv/vla-rl-r1-sft-s0", "shuv/vla-rl-r1-sft-s1", "shuv/vla-rl-r1-sft-s2"]
@@ -86,6 +88,7 @@ def test_full_pipeline_with_resume_and_dependencies(repo):
     assert meta["shuv/vla-rl-r1-sft-s1"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s0"]
     assert meta["shuv/vla-rl-r1-dsrl-s1"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s2", "shuv/vla-rl-r1-dsrl-s0"]
     assert meta["shuv/vla-rl-r1-final-eval-s0"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s2", "shuv/vla-rl-r1-dsrl-s1"]
+    assert meta["shuv/vla-rl-r1-videos-s0"]["kernel_sources"] == ["shuv/vla-rl-r1-sft-s2", "shuv/vla-rl-r1-dsrl-s1"]
     assert all(m["is_private"] == "true" and m["enable_gpu"] == "true" for m in meta.values())
     summary = (repo / "results" / "SUMMARY.md").read_text()
     assert "50.0% (95% CI 40.0–60.0%)" in summary
@@ -241,3 +244,51 @@ def test_optional_more_training_is_skipped_without_gpu_time(repo):
     st = orch.load_state()
     assert "final_eval" in st["done"] and not st["queue"] and not st["current"] and not st.get("wait_until")
     assert "Skipped dsrl_more, final_eval_more" in " ".join(e["msg"] for e in st["log"])
+
+
+def test_videos_stage_records_clips_and_makes_gifs(tmp_path, monkeypatch):
+    """The videos stage replays the spec's batches (faked here) and builds the README GIFs from them."""
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("PIL")
+    fake = tmp_path / "fake_record.py"
+    fake.write_text(
+        "import json, sys, pathlib, numpy as np\n"
+        "out = pathlib.Path(sys.argv[1]); v = out / 'videos'; v.mkdir(parents=True, exist_ok=True)\n"
+        "assert (out / 'checkpoint.pt').exists()\n"
+        "rows = []\n"
+        "for task, seed, steer, ok, why in [(2, 102005, 'base', False, ['contrast:102005']),\n"
+        "                                   (2, 102005, 'agent', True, ['contrast:102005']),\n"
+        "                                   (0, 100000, 'agent', True, ['success:100000']),\n"
+        "                                   (3, 103009, 'agent', False, ['all_fail:103009']),\n"
+        "                                   (7, 107001, 'agent', False, ['all_fail:107001'])]:\n"
+        "    n = f'task{task}_seed{seed}_{steer}'\n"
+        "    (v / f'{n}.mp4').write_bytes(b'mp4')\n"
+        "    np.savez_compressed(v / f'{n}.npz', frames=np.full((6 + task, 32, 32, 3), 25 * task, np.uint8), fps=10.0)\n"
+        "    rows.append({'task': task, 'batch_start': seed, 'steer': steer, 'seed': seed, 'success': ok, 'steps': 9,\n"
+        "                 'file': f'{n}.mp4', 'small': f'{n}.npz', 'why': why})\n"
+        "(v / 'manifest.json').write_text(json.dumps(rows))\n")
+    monkeypatch.setattr(run_stage, "dsrl_args", lambda cfg, policy, out, *a, **k: [sys.executable, str(fake), str(out)])
+    monkeypatch.setattr(run_stage, "sft_policy_dir", lambda inputs: tmp_path)
+    dsrl = tmp_path / "dsrl"
+    dsrl.mkdir()
+    (dsrl / "checkpoint.pt").write_text("x")
+    res = tmp_path / "res"
+    res.mkdir()
+    r = run_stage.stage_videos({"sft": {"rename_map": {}}}, {"sft": str(tmp_path), "dsrl": str(dsrl)},
+                               tmp_path / "work", res, time.time() + 3600)
+    assert r["finished"] and r["metrics"]["clips"] == 5
+    for g in ("contrast.gif", "successes.gif", "shared_failures.gif"):
+        assert (res / g).stat().st_size > 0, g
+    made = {m["gif"]: m for m in json.loads((res / "gifs.json").read_text())}
+    assert made["contrast.gif"]["sft"] is False and made["contrast.gif"]["rl"] is True
+    assert (res / "task0_seed100000_agent.mp4").exists() and (res / "manifest.json").exists()
+
+
+def test_video_spec_is_valid():
+    spec = json.loads((ROOT / "scripts" / "video_spec.json").read_text())
+    n = spec["n_envs"]
+    for c in spec["clips"]:
+        assert c["steer"] in ("base", "agent") and (c["batch_start"] - spec["eval_seed"] - 1000 * c["task"]) % n == 0
+    covered = {(c["task"], s) for c in spec["clips"] if c["steer"] == "agent" for s in range(c["batch_start"], c["batch_start"] + n)}
+    assert all(tuple(x) in covered for x in spec["all_fail"])
+    assert len(spec["clips"]) * n <= 64  # keep the stage near its 2-hour estimate

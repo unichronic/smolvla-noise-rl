@@ -3,7 +3,8 @@
   "paused": false,
   "pause_reason": "",
   "queue": [
-    "final_eval_more"
+    "final_eval_more",
+    "videos"
   ],
   "current": null,
   "done": {

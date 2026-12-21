@@ -25,6 +25,7 @@ SmolVLA turns Gaussian noise into an action chunk with flow matching. Instead of
 | `final_eval` | Same seeds, same episodes, with the agent steering (the "after RL" number) |
 | `dsrl_more` | Optional: keeps training toward 400 rounds if GPU time is left |
 | `final_eval_more` | Scores the longer-trained agent on the same episodes |
+| `videos` | Replays chosen evaluation episodes on video (the shared failures, a before/after-RL pair, successes) and makes GIFs |
 
 Every evaluation uses the same seeds and reports a Wilson 95% confidence interval, so before/after numbers are comparable. Per-episode outcomes are saved for failure analysis.
 
@@ -57,6 +58,8 @@ vla_rl/sac.py           SAC (tanh-squashed actor, twin critics, auto entropy), r
 scripts/train_dsrl.py   train / evaluate the steering agent with LeRobot's own env + rollout code
 scripts/select_episodes.py  picks N demos per task from lerobot/libero
 scripts/analyze_results.py  per-task tables, paired tests and the chart for docs/RESULTS.md
+scripts/make_video_spec.py  picks the episodes to replay on video (writes scripts/video_spec.json)
+scripts/make_gifs.py        builds the README GIFs from a recording run
 pipeline/               stage runner, Kaggle entry point, orchestrator, config
 tests/                  CPU tests with a fake VLA and fake env (no downloads)
 ```
@@ -81,4 +84,4 @@ Tests (CPU only): `pip install -r requirements-dev.txt && pytest tests`.
 
 ## Status
 
-The 200-round run is done and written up in [`docs/RESULTS.md`](docs/RESULTS.md). A longer run reached 348 rounds before the weekly GPU quota ran out; its evaluation starts automatically after the quota resets.
+The 200-round run is done and written up in [`docs/RESULTS.md`](docs/RESULTS.md). A longer run reached 348 rounds before the weekly GPU quota ran out; its evaluation starts automatically after the quota resets, followed by the video replays.

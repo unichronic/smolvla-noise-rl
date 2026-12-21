@@ -349,8 +349,32 @@ def stage_final_eval_more(cfg, inputs, work, res, deadline):
     return stage_final_eval(cfg, inputs, work, res, deadline, more=True)
 
 
+def stage_videos(cfg, inputs, work, res, deadline):
+    """Replay chosen evaluation episodes (scripts/video_spec.json) on video with the 200-round agent, then make GIFs."""
+    ck = next(Path(inputs["dsrl"]).rglob("checkpoint.pt"), None)
+    if ck is None:
+        raise RuntimeError("no dsrl checkpoint.pt found")
+    out = work / "videos"
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ck, out / "checkpoint.pt")
+    lf = res / "videos.log"
+    rc = run(dsrl_args(cfg, str(sft_policy_dir(inputs)), out, "record", cfg["sft"]["rename_map"], 1,
+                       ["--record_spec", str(ROOT / "scripts" / "video_spec.json")]), deadline, lf)
+    vids = out / "videos"
+    man = json.loads((vids / "manifest.json").read_text()) if (vids / "manifest.json").exists() else []
+    if not man:
+        raise RuntimeError(f"recording made no clips (exit {rc}):\n" + tail(lf))
+    if run([PY, "scripts/make_gifs.py", "--videos", str(vids)], deadline, res / "gifs.log") != 0:
+        log("GIF step failed; keeping the MP4s:\n" + tail(res / "gifs.log"))
+    for f in vids.iterdir():
+        if f.suffix in (".mp4", ".gif", ".json"):
+            shutil.copy(f, res / f.name)
+    return {"finished": True,  # partial videos are still worth keeping
+            "metrics": {"clips": len(man), "successes": sum(m["success"] for m in man), "exit": rc}}
+
+
 STAGES = {f.__name__[6:]: f for f in [stage_smoke, stage_baseline, stage_sft, stage_eval_sft, stage_dsrl, stage_final_eval,
-                                          stage_dsrl_more, stage_final_eval_more]}
+                                          stage_dsrl_more, stage_final_eval_more, stage_videos]}
 
 
 def main():

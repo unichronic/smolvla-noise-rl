@@ -112,6 +112,82 @@ def run_rollout(env, policy, procs, seeds, amp: bool, device: str):
         return rollout(env, policy, env_pre, env_post, pre, post, seeds=seeds)
 
 
+def run_rollout_frames(env, policy, procs, seeds, amp: bool, device: str):
+    """Like run_rollout, but also keeps the camera image of every step. Returns (out, frames (b, t, h, w, 3), fps)."""
+    import gymnasium as gym
+    from lerobot.scripts.lerobot_eval import rollout
+
+    frames = []
+
+    def grab(e):
+        if isinstance(e, gym.vector.SyncVectorEnv):
+            frames.append(np.stack([x.render() for x in e.envs]))
+        else:
+            frames.append(np.stack(e.call("render")))
+
+    env_pre, env_post, pre, post = procs
+    ctx = torch.autocast(device_type="cuda", dtype=torch.float16) if (amp and device.startswith("cuda")) else nullcontext()
+    with torch.no_grad(), ctx:
+        out = rollout(env, policy, env_pre, env_post, pre, post, seeds=seeds, render_callback=grab)
+    # LIBERO advertises render_fps 80, but it steps at 20 Hz: 20 fps plays the episode in real time.
+    return out, np.stack(frames, axis=1), 20
+
+
+def write_clip(path: Path, frames: np.ndarray, fps: int) -> None:
+    from lerobot.utils.io_utils import write_video
+
+    write_video(str(path), list(frames), fps)
+
+
+def first_done(out) -> list[int]:
+    """Index of each sub-env's first done step (the last step if it never finished)."""
+    done = out["done"].bool()
+    return [int(np.argmax(d.numpy())) if bool(d.any()) else done.shape[1] - 1 for d in done]
+
+
+def small_frames(frames: np.ndarray, every: int = 3, size: int = 160) -> np.ndarray:
+    """Every n-th frame, shrunk to size x size, for the README GIFs."""
+    from PIL import Image
+
+    return np.stack([np.asarray(Image.fromarray(f).resize((size, size), Image.BILINEAR)) for f in frames[::every]])
+
+
+def record(envs, policy, procs, steerer, sac, args) -> None:
+    """Replay the evaluation batches listed in --record_spec with rendering on, one MP4 per episode."""
+    spec = json.loads(Path(args.record_spec).read_text())
+    vids = Path(args.out) / "videos"
+    vids.mkdir(parents=True, exist_ok=True)
+    manifest_path = vids / "manifest.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else []
+    done_keys = {(m["task"], m["batch_start"], m["steer"]) for m in manifest}
+    steerer.record = False
+    steerer.cfg.deterministic = True
+    env_by_task = {t: e for tasks in envs.values() for t, e in tasks.items()}
+    for c in spec["clips"]:
+        task, start, steer = c["task"], c["batch_start"], c["steer"]
+        if (task, start, steer) in done_keys:
+            continue
+        if steer == "agent" and sac is None:
+            raise RuntimeError("record: an agent clip was requested but there is no trained agent")
+        steerer.cfg.mode = "base" if steer == "base" else "agent"
+        torch.manual_seed(start)  # base mode samples its noise: make the replay itself repeatable
+        steerer.reset_episode()
+        seeds = list(range(start, start + args.n_envs))
+        out, frames, fps = run_rollout_frames(env_by_task[task], policy, procs, seeds, args.amp, args.device)
+        succ = episode_success(out).tolist()
+        for i, (seed, ok, d) in enumerate(zip(seeds, succ, first_done(out))):
+            clip = frames[i, : min(d + 2, frames.shape[1])]
+            name = f"task{task}_seed{seed}_{steer}_{'success' if ok else 'fail'}"
+            write_clip(vids / f"{name}.mp4", clip, fps)
+            np.savez_compressed(vids / f"{name}.npz", frames=small_frames(clip), fps=fps / 3)
+            manifest.append({"task": task, "batch_start": start, "steer": steer, "seed": seed, "success": bool(ok),
+                             "steps": d + 1, "file": f"{name}.mp4", "small": f"{name}.npz", "why": c.get("why", [])})
+        manifest_path.write_text(json.dumps(manifest, indent=1))
+        logging.info("[record] task %d seeds %d-%d %s: %s", task, start, start + args.n_envs - 1, steer, succ)
+        del out, frames
+        free_memory()
+
+
 def episode_success(out) -> np.ndarray:
     """Success per sub-env, counting only steps up to that env's first done (later steps are junk)."""
     success, done = out["success"].bool(), out["done"].bool()
@@ -160,7 +236,9 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--policy_path", required=True, help="HF repo id or local dir of a SmolVLA checkpoint")
-    p.add_argument("--mode", choices=["train", "eval_base", "eval_agent"], default="train")
+    p.add_argument("--mode", choices=["train", "eval_base", "eval_agent", "record"], default="train")
+    p.add_argument("--record_spec", default=str(Path(__file__).with_name("video_spec.json")),
+                   help="record mode: JSON listing the evaluation batches to replay on video")
     p.add_argument("--suite", default="libero_object")
     p.add_argument("--task_ids", type=int, nargs="*", default=None)
     p.add_argument("--out", default="outputs/dsrl")
@@ -219,6 +297,10 @@ def main():
         summary = evaluate(envs, policy, procs, steerer, args, "base")
         (out / "eval_base.json").write_text(json.dumps(summary, indent=2))
         print(json.dumps({k: summary[k] for k in ("success_rate", "ci95")}))
+        return
+
+    if args.mode == "record":
+        record(envs, policy, procs, steerer, sac, args)
         return
 
     if args.mode == "eval_agent":
