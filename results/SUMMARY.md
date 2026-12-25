@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-24 21:25 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-25 01:41 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
