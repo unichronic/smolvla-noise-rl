@@ -1,0 +1,870 @@
+{
+  "tag": "agent",
+  "success_rate": 0.635,
+  "ci95": [
+    0.5663157405897017,
+    0.6985958378123518
+  ],
+  "per_task": {
+    "libero_object/0": {
+      "n": 20,
+      "successes": 18,
+      "episodes": [
+        {
+          "seed": 100000,
+          "success": true
+        },
+        {
+          "seed": 100001,
+          "success": true
+        },
+        {
+          "seed": 100002,
+          "success": true
+        },
+        {
+          "seed": 100003,
+          "success": true
+        },
+        {
+          "seed": 100004,
+          "success": true
+        },
+        {
+          "seed": 100005,
+          "success": true
+        },
+        {
+          "seed": 100006,
+          "success": true
+        },
+        {
+          "seed": 100007,
+          "success": true
+        },
+        {
+          "seed": 100008,
+          "success": true
+        },
+        {
+          "seed": 100009,
+          "success": true
+        },
+        {
+          "seed": 100010,
+          "success": true
+        },
+        {
+          "seed": 100011,
+          "success": true
+        },
+        {
+          "seed": 100012,
+          "success": true
+        },
+        {
+          "seed": 100013,
+          "success": true
+        },
+        {
+          "seed": 100014,
+          "success": true
+        },
+        {
+          "seed": 100015,
+          "success": true
+        },
+        {
+          "seed": 100016,
+          "success": true
+        },
+        {
+          "seed": 100017,
+          "success": false
+        },
+        {
+          "seed": 100018,
+          "success": true
+        },
+        {
+          "seed": 100019,
+          "success": false
+        }
+      ]
+    },
+    "libero_object/1": {
+      "n": 20,
+      "successes": 11,
+      "episodes": [
+        {
+          "seed": 101000,
+          "success": false
+        },
+        {
+          "seed": 101001,
+          "success": true
+        },
+        {
+          "seed": 101002,
+          "success": true
+        },
+        {
+          "seed": 101003,
+          "success": false
+        },
+        {
+          "seed": 101004,
+          "success": true
+        },
+        {
+          "seed": 101005,
+          "success": false
+        },
+        {
+          "seed": 101006,
+          "success": false
+        },
+        {
+          "seed": 101007,
+          "success": false
+        },
+        {
+          "seed": 101008,
+          "success": true
+        },
+        {
+          "seed": 101009,
+          "success": true
+        },
+        {
+          "seed": 101010,
+          "success": false
+        },
+        {
+          "seed": 101011,
+          "success": true
+        },
+        {
+          "seed": 101012,
+          "success": false
+        },
+        {
+          "seed": 101013,
+          "success": true
+        },
+        {
+          "seed": 101014,
+          "success": true
+        },
+        {
+          "seed": 101015,
+          "success": false
+        },
+        {
+          "seed": 101016,
+          "success": true
+        },
+        {
+          "seed": 101017,
+          "success": true
+        },
+        {
+          "seed": 101018,
+          "success": false
+        },
+        {
+          "seed": 101019,
+          "success": true
+        }
+      ]
+    },
+    "libero_object/2": {
+      "n": 20,
+      "successes": 19,
+      "episodes": [
+        {
+          "seed": 102000,
+          "success": true
+        },
+        {
+          "seed": 102001,
+          "success": true
+        },
+        {
+          "seed": 102002,
+          "success": true
+        },
+        {
+          "seed": 102003,
+          "success": true
+        },
+        {
+          "seed": 102004,
+          "success": true
+        },
+        {
+          "seed": 102005,
+          "success": true
+        },
+        {
+          "seed": 102006,
+          "success": true
+        },
+        {
+          "seed": 102007,
+          "success": true
+        },
+        {
+          "seed": 102008,
+          "success": true
+        },
+        {
+          "seed": 102009,
+          "success": true
+        },
+        {
+          "seed": 102010,
+          "success": true
+        },
+        {
+          "seed": 102011,
+          "success": true
+        },
+        {
+          "seed": 102012,
+          "success": true
+        },
+        {
+          "seed": 102013,
+          "success": true
+        },
+        {
+          "seed": 102014,
+          "success": true
+        },
+        {
+          "seed": 102015,
+          "success": false
+        },
+        {
+          "seed": 102016,
+          "success": true
+        },
+        {
+          "seed": 102017,
+          "success": true
+        },
+        {
+          "seed": 102018,
+          "success": true
+        },
+        {
+          "seed": 102019,
+          "success": true
+        }
+      ]
+    },
+    "libero_object/3": {
+      "n": 20,
+      "successes": 1,
+      "episodes": [
+        {
+          "seed": 103000,
+          "success": false
+        },
+        {
+          "seed": 103001,
+          "success": false
+        },
+        {
+          "seed": 103002,
+          "success": false
+        },
+        {
+          "seed": 103003,
+          "success": false
+        },
+        {
+          "seed": 103004,
+          "success": false
+        },
+        {
+          "seed": 103005,
+          "success": false
+        },
+        {
+          "seed": 103006,
+          "success": false
+        },
+        {
+          "seed": 103007,
+          "success": false
+        },
+        {
+          "seed": 103008,
+          "success": false
+        },
+        {
+          "seed": 103009,
+          "success": false
+        },
+        {
+          "seed": 103010,
+          "success": false
+        },
+        {
+          "seed": 103011,
+          "success": false
+        },
+        {
+          "seed": 103012,
+          "success": false
+        },
+        {
+          "seed": 103013,
+          "success": false
+        },
+        {
+          "seed": 103014,
+          "success": false
+        },
+        {
+          "seed": 103015,
+          "success": false
+        },
+        {
+          "seed": 103016,
+          "success": true
+        },
+        {
+          "seed": 103017,
+          "success": false
+        },
+        {
+          "seed": 103018,
+          "success": false
+        },
+        {
+          "seed": 103019,
+          "success": false
+        }
+      ]
+    },
+    "libero_object/4": {
+      "n": 20,
+      "successes": 18,
+      "episodes": [
+        {
+          "seed": 104000,
+          "success": true
+        },
+        {
+          "seed": 104001,
+          "success": true
+        },
+        {
+          "seed": 104002,
+          "success": true
+        },
+        {
+          "seed": 104003,
+          "success": true
+        },
+        {
+          "seed": 104004,
+          "success": true
+        },
+        {
+          "seed": 104005,
+          "success": true
+        },
+        {
+          "seed": 104006,
+          "success": true
+        },
+        {
+          "seed": 104007,
+          "success": true
+        },
+        {
+          "seed": 104008,
+          "success": false
+        },
+        {
+          "seed": 104009,
+          "success": true
+        },
+        {
+          "seed": 104010,
+          "success": true
+        },
+        {
+          "seed": 104011,
+          "success": true
+        },
+        {
+          "seed": 104012,
+          "success": true
+        },
+        {
+          "seed": 104013,
+          "success": true
+        },
+        {
+          "seed": 104014,
+          "success": true
+        },
+        {
+          "seed": 104015,
+          "success": false
+        },
+        {
+          "seed": 104016,
+          "success": true
+        },
+        {
+          "seed": 104017,
+          "success": true
+        },
+        {
+          "seed": 104018,
+          "success": true
+        },
+        {
+          "seed": 104019,
+          "success": true
+        }
+      ]
+    },
+    "libero_object/5": {
+      "n": 20,
+      "successes": 10,
+      "episodes": [
+        {
+          "seed": 105000,
+          "success": true
+        },
+        {
+          "seed": 105001,
+          "success": true
+        },
+        {
+          "seed": 105002,
+          "success": true
+        },
+        {
+          "seed": 105003,
+          "success": true
+        },
+        {
+          "seed": 105004,
+          "success": false
+        },
+        {
+          "seed": 105005,
+          "success": false
+        },
+        {
+          "seed": 105006,
+          "success": true
+        },
+        {
+          "seed": 105007,
+          "success": false
+        },
+        {
+          "seed": 105008,
+          "success": false
+        },
+        {
+          "seed": 105009,
+          "success": true
+        },
+        {
+          "seed": 105010,
+          "success": false
+        },
+        {
+          "seed": 105011,
+          "success": false
+        },
+        {
+          "seed": 105012,
+          "success": true
+        },
+        {
+          "seed": 105013,
+          "success": true
+        },
+        {
+          "seed": 105014,
+          "success": true
+        },
+        {
+          "seed": 105015,
+          "success": true
+        },
+        {
+          "seed": 105016,
+          "success": false
+        },
+        {
+          "seed": 105017,
+          "success": false
+        },
+        {
+          "seed": 105018,
+          "success": false
+        },
+        {
+          "seed": 105019,
+          "success": false
+        }
+      ]
+    },
+    "libero_object/6": {
+      "n": 20,
+      "successes": 18,
+      "episodes": [
+        {
+          "seed": 106000,
+          "success": true
+        },
+        {
+          "seed": 106001,
+          "success": true
+        },
+        {
+          "seed": 106002,
+          "success": true
+        },
+        {
+          "seed": 106003,
+          "success": true
+        },
+        {
+          "seed": 106004,
+          "success": false
+        },
+        {
+          "seed": 106005,
+          "success": true
+        },
+        {
+          "seed": 106006,
+          "success": true
+        },
+        {
+          "seed": 106007,
+          "success": true
+        },
+        {
+          "seed": 106008,
+          "success": true
+        },
+        {
+          "seed": 106009,
+          "success": true
+        },
+        {
+          "seed": 106010,
+          "success": false
+        },
+        {
+          "seed": 106011,
+          "success": true
+        },
+        {
+          "seed": 106012,
+          "success": true
+        },
+        {
+          "seed": 106013,
+          "success": true
+        },
+        {
+          "seed": 106014,
+          "success": true
+        },
+        {
+          "seed": 106015,
+          "success": true
+        },
+        {
+          "seed": 106016,
+          "success": true
+        },
+        {
+          "seed": 106017,
+          "success": true
+        },
+        {
+          "seed": 106018,
+          "success": true
+        },
+        {
+          "seed": 106019,
+          "success": true
+        }
+      ]
+    },
+    "libero_object/7": {
+      "n": 20,
+      "successes": 0,
+      "episodes": [
+        {
+          "seed": 107000,
+          "success": false
+        },
+        {
+          "seed": 107001,
+          "success": false
+        },
+        {
+          "seed": 107002,
+          "success": false
+        },
+        {
+          "seed": 107003,
+          "success": false
+        },
+        {
+          "seed": 107004,
+          "success": false
+        },
+        {
+          "seed": 107005,
+          "success": false
+        },
+        {
+          "seed": 107006,
+          "success": false
+        },
+        {
+          "seed": 107007,
+          "success": false
+        },
+        {
+          "seed": 107008,
+          "success": false
+        },
+        {
+          "seed": 107009,
+          "success": false
+        },
+        {
+          "seed": 107010,
+          "success": false
+        },
+        {
+          "seed": 107011,
+          "success": false
+        },
+        {
+          "seed": 107012,
+          "success": false
+        },
+        {
+          "seed": 107013,
+          "success": false
+        },
+        {
+          "seed": 107014,
+          "success": false
+        },
+        {
+          "seed": 107015,
+          "success": false
+        },
+        {
+          "seed": 107016,
+          "success": false
+        },
+        {
+          "seed": 107017,
+          "success": false
+        },
+        {
+          "seed": 107018,
+          "success": false
+        },
+        {
+          "seed": 107019,
+          "success": false
+        }
+      ]
+    },
+    "libero_object/8": {
+      "n": 20,
+      "successes": 20,
+      "episodes": [
+        {
+          "seed": 108000,
+          "success": true
+        },
+        {
+          "seed": 108001,
+          "success": true
+        },
+        {
+          "seed": 108002,
+          "success": true
+        },
+        {
+          "seed": 108003,
+          "success": true
+        },
+        {
+          "seed": 108004,
+          "success": true
+        },
+        {
+          "seed": 108005,
+          "success": true
+        },
+        {
+          "seed": 108006,
+          "success": true
+        },
+        {
+          "seed": 108007,
+          "success": true
+        },
+        {
+          "seed": 108008,
+          "success": true
+        },
+        {
+          "seed": 108009,
+          "success": true
+        },
+        {
+          "seed": 108010,
+          "success": true
+        },
+        {
+          "seed": 108011,
+          "success": true
+        },
+        {
+          "seed": 108012,
+          "success": true
+        },
+        {
+          "seed": 108013,
+          "success": true
+        },
+        {
+          "seed": 108014,
+          "success": true
+        },
+        {
+          "seed": 108015,
+          "success": true
+        },
+        {
+          "seed": 108016,
+          "success": true
+        },
+        {
+          "seed": 108017,
+          "success": true
+        },
+        {
+          "seed": 108018,
+          "success": true
+        },
+        {
+          "seed": 108019,
+          "success": true
+        }
+      ]
+    },
+    "libero_object/9": {
+      "n": 20,
+      "successes": 12,
+      "episodes": [
+        {
+          "seed": 109000,
+          "success": false
+        },
+        {
+          "seed": 109001,
+          "success": false
+        },
+        {
+          "seed": 109002,
+          "success": false
+        },
+        {
+          "seed": 109003,
+          "success": false
+        },
+        {
+          "seed": 109004,
+          "success": true
+        },
+        {
+          "seed": 109005,
+          "success": false
+        },
+        {
+          "seed": 109006,
+          "success": true
+        },
+        {
+          "seed": 109007,
+          "success": false
+        },
+        {
+          "seed": 109008,
+          "success": true
+        },
+        {
+          "seed": 109009,
+          "success": true
+        },
+        {
+          "seed": 109010,
+          "success": true
+        },
+        {
+          "seed": 109011,
+          "success": false
+        },
+        {
+          "seed": 109012,
+          "success": true
+        },
+        {
+          "seed": 109013,
+          "success": true
+        },
+        {
+          "seed": 109014,
+          "success": true
+        },
+        {
+          "seed": 109015,
+          "success": true
+        },
+        {
+          "seed": 109016,
+          "success": true
+        },
+        {
+          "seed": 109017,
+          "success": true
+        },
+        {
+          "seed": 109018,
+          "success": true
+        },
+        {
+          "seed": 109019,
+          "success": false
+        }
+      ]
+    }
+  }
+}

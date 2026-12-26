@@ -2,20 +2,18 @@
   "run": 2,
   "paused": false,
   "pause_reason": "",
-  "queue": [
-    "videos"
-  ],
+  "queue": [],
   "current": {
-    "stage": "final_eval_more",
+    "stage": "videos",
     "segment": 0,
     "retry": 0,
-    "kernel": "unichron/vla-rl-r2-final-eval-more-s0",
+    "kernel": "unichron/vla-rl-r2-videos-s0",
     "sources": [
       "unichron/vla-rl-r2-sft-s2",
-      "unichron/vla-rl-r2-dsrl-more-s0"
+      "unichron/vla-rl-r2-dsrl-s5"
     ],
-    "pushed_at": 1798248938.4841206,
-    "budget_hours": 7.0,
+    "pushed_at": 1798271232.9510815,
+    "budget_hours": 4.0,
     "code": "11c90e45c393adb0"
   },
   "done": {
@@ -111,6 +109,18 @@
       "segments": 1,
       "metrics": {
         "stopped": "weekly GPU time used up"
+      }
+    },
+    "final_eval_more": {
+      "kernel": "unichron/vla-rl-r2-final-eval-more-s0",
+      "finished_at": "2026-12-26 07:47 UTC",
+      "segments": 1,
+      "metrics": {
+        "success_rate": 0.635,
+        "ci95": [
+          0.5663157405897017,
+          0.6985958378123518
+        ]
       }
     }
   },
@@ -327,6 +337,14 @@
     {
       "t": "2026-12-26 01:35 UTC",
       "msg": "Started final_eval_more segment 0 on Kaggle (unichron/vla-rl-r2-final-eval-more-s0, up to 7.0 h)."
+    },
+    {
+      "t": "2026-12-26 07:47 UTC",
+      "msg": "Finished final_eval_more: {\"success_rate\": 0.635, \"ci95\": [0.5663157405897017, 0.6985958378123518]}"
+    },
+    {
+      "t": "2026-12-26 07:47 UTC",
+      "msg": "Started videos segment 0 on Kaggle (unichron/vla-rl-r2-videos-s0, up to 4.0 h)."
     }
   ]
 }
