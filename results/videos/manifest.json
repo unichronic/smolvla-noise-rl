@@ -1,0 +1,738 @@
+[
+ {
+  "task": 0,
+  "batch_start": 100000,
+  "steer": "agent",
+  "seed": 100000,
+  "success": true,
+  "steps": 134,
+  "file": "task0_seed100000_agent_success.mp4",
+  "small": "task0_seed100000_agent_success.npz",
+  "why": [
+   "success:100000"
+  ]
+ },
+ {
+  "task": 0,
+  "batch_start": 100000,
+  "steer": "agent",
+  "seed": 100001,
+  "success": true,
+  "steps": 146,
+  "file": "task0_seed100001_agent_success.mp4",
+  "small": "task0_seed100001_agent_success.npz",
+  "why": [
+   "success:100000"
+  ]
+ },
+ {
+  "task": 0,
+  "batch_start": 100000,
+  "steer": "agent",
+  "seed": 100002,
+  "success": true,
+  "steps": 140,
+  "file": "task0_seed100002_agent_success.mp4",
+  "small": "task0_seed100002_agent_success.npz",
+  "why": [
+   "success:100000"
+  ]
+ },
+ {
+  "task": 0,
+  "batch_start": 100000,
+  "steer": "agent",
+  "seed": 100003,
+  "success": true,
+  "steps": 136,
+  "file": "task0_seed100003_agent_success.mp4",
+  "small": "task0_seed100003_agent_success.npz",
+  "why": [
+   "success:100000"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "agent",
+  "seed": 102004,
+  "success": true,
+  "steps": 117,
+  "file": "task2_seed102004_agent_success.mp4",
+  "small": "task2_seed102004_agent_success.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "agent",
+  "seed": 102005,
+  "success": true,
+  "steps": 123,
+  "file": "task2_seed102005_agent_success.mp4",
+  "small": "task2_seed102005_agent_success.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "agent",
+  "seed": 102006,
+  "success": false,
+  "steps": 280,
+  "file": "task2_seed102006_agent_fail.mp4",
+  "small": "task2_seed102006_agent_fail.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "agent",
+  "seed": 102007,
+  "success": false,
+  "steps": 280,
+  "file": "task2_seed102007_agent_fail.mp4",
+  "small": "task2_seed102007_agent_fail.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "base",
+  "seed": 102004,
+  "success": true,
+  "steps": 117,
+  "file": "task2_seed102004_base_success.mp4",
+  "small": "task2_seed102004_base_success.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "base",
+  "seed": 102005,
+  "success": false,
+  "steps": 280,
+  "file": "task2_seed102005_base_fail.mp4",
+  "small": "task2_seed102005_base_fail.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "base",
+  "seed": 102006,
+  "success": true,
+  "steps": 119,
+  "file": "task2_seed102006_base_success.mp4",
+  "small": "task2_seed102006_base_success.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 2,
+  "batch_start": 102004,
+  "steer": "base",
+  "seed": 102007,
+  "success": false,
+  "steps": 280,
+  "file": "task2_seed102007_base_fail.mp4",
+  "small": "task2_seed102007_base_fail.npz",
+  "why": [
+   "contrast:102005,102006,102007"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103008,
+  "steer": "agent",
+  "seed": 103008,
+  "success": true,
+  "steps": 182,
+  "file": "task3_seed103008_agent_success.mp4",
+  "small": "task3_seed103008_agent_success.npz",
+  "why": [
+   "all_fail:103009",
+   "all_fail:103010"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103008,
+  "steer": "agent",
+  "seed": 103009,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103009_agent_fail.mp4",
+  "small": "task3_seed103009_agent_fail.npz",
+  "why": [
+   "all_fail:103009",
+   "all_fail:103010"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103008,
+  "steer": "agent",
+  "seed": 103010,
+  "success": true,
+  "steps": 165,
+  "file": "task3_seed103010_agent_success.mp4",
+  "small": "task3_seed103010_agent_success.npz",
+  "why": [
+   "all_fail:103009",
+   "all_fail:103010"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103008,
+  "steer": "agent",
+  "seed": 103011,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103011_agent_fail.mp4",
+  "small": "task3_seed103011_agent_fail.npz",
+  "why": [
+   "all_fail:103009",
+   "all_fail:103010"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103012,
+  "steer": "agent",
+  "seed": 103012,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103012_agent_fail.mp4",
+  "small": "task3_seed103012_agent_fail.npz",
+  "why": [
+   "all_fail:103012",
+   "all_fail:103015"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103012,
+  "steer": "agent",
+  "seed": 103013,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103013_agent_fail.mp4",
+  "small": "task3_seed103013_agent_fail.npz",
+  "why": [
+   "all_fail:103012",
+   "all_fail:103015"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103012,
+  "steer": "agent",
+  "seed": 103014,
+  "success": true,
+  "steps": 146,
+  "file": "task3_seed103014_agent_success.mp4",
+  "small": "task3_seed103014_agent_success.npz",
+  "why": [
+   "all_fail:103012",
+   "all_fail:103015"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103012,
+  "steer": "agent",
+  "seed": 103015,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103015_agent_fail.mp4",
+  "small": "task3_seed103015_agent_fail.npz",
+  "why": [
+   "all_fail:103012",
+   "all_fail:103015"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103016,
+  "steer": "agent",
+  "seed": 103016,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103016_agent_fail.mp4",
+  "small": "task3_seed103016_agent_fail.npz",
+  "why": [
+   "all_fail:103019"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103016,
+  "steer": "agent",
+  "seed": 103017,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103017_agent_fail.mp4",
+  "small": "task3_seed103017_agent_fail.npz",
+  "why": [
+   "all_fail:103019"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103016,
+  "steer": "agent",
+  "seed": 103018,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103018_agent_fail.mp4",
+  "small": "task3_seed103018_agent_fail.npz",
+  "why": [
+   "all_fail:103019"
+  ]
+ },
+ {
+  "task": 3,
+  "batch_start": 103016,
+  "steer": "agent",
+  "seed": 103019,
+  "success": false,
+  "steps": 280,
+  "file": "task3_seed103019_agent_fail.mp4",
+  "small": "task3_seed103019_agent_fail.npz",
+  "why": [
+   "all_fail:103019"
+  ]
+ },
+ {
+  "task": 4,
+  "batch_start": 104016,
+  "steer": "agent",
+  "seed": 104016,
+  "success": true,
+  "steps": 141,
+  "file": "task4_seed104016_agent_success.mp4",
+  "small": "task4_seed104016_agent_success.npz",
+  "why": [
+   "all_fail:104018"
+  ]
+ },
+ {
+  "task": 4,
+  "batch_start": 104016,
+  "steer": "agent",
+  "seed": 104017,
+  "success": false,
+  "steps": 280,
+  "file": "task4_seed104017_agent_fail.mp4",
+  "small": "task4_seed104017_agent_fail.npz",
+  "why": [
+   "all_fail:104018"
+  ]
+ },
+ {
+  "task": 4,
+  "batch_start": 104016,
+  "steer": "agent",
+  "seed": 104018,
+  "success": true,
+  "steps": 142,
+  "file": "task4_seed104018_agent_success.mp4",
+  "small": "task4_seed104018_agent_success.npz",
+  "why": [
+   "all_fail:104018"
+  ]
+ },
+ {
+  "task": 4,
+  "batch_start": 104016,
+  "steer": "agent",
+  "seed": 104019,
+  "success": true,
+  "steps": 151,
+  "file": "task4_seed104019_agent_success.mp4",
+  "small": "task4_seed104019_agent_success.npz",
+  "why": [
+   "all_fail:104018"
+  ]
+ },
+ {
+  "task": 5,
+  "batch_start": 105012,
+  "steer": "agent",
+  "seed": 105012,
+  "success": true,
+  "steps": 133,
+  "file": "task5_seed105012_agent_success.mp4",
+  "small": "task5_seed105012_agent_success.npz",
+  "why": [
+   "all_fail:105013"
+  ]
+ },
+ {
+  "task": 5,
+  "batch_start": 105012,
+  "steer": "agent",
+  "seed": 105013,
+  "success": false,
+  "steps": 280,
+  "file": "task5_seed105013_agent_fail.mp4",
+  "small": "task5_seed105013_agent_fail.npz",
+  "why": [
+   "all_fail:105013"
+  ]
+ },
+ {
+  "task": 5,
+  "batch_start": 105012,
+  "steer": "agent",
+  "seed": 105014,
+  "success": false,
+  "steps": 280,
+  "file": "task5_seed105014_agent_fail.mp4",
+  "small": "task5_seed105014_agent_fail.npz",
+  "why": [
+   "all_fail:105013"
+  ]
+ },
+ {
+  "task": 5,
+  "batch_start": 105012,
+  "steer": "agent",
+  "seed": 105015,
+  "success": true,
+  "steps": 133,
+  "file": "task5_seed105015_agent_success.mp4",
+  "small": "task5_seed105015_agent_success.npz",
+  "why": [
+   "all_fail:105013"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107000,
+  "steer": "agent",
+  "seed": 107000,
+  "success": true,
+  "steps": 124,
+  "file": "task7_seed107000_agent_success.mp4",
+  "small": "task7_seed107000_agent_success.npz",
+  "why": [
+   "all_fail:107001"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107000,
+  "steer": "agent",
+  "seed": 107001,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107001_agent_fail.mp4",
+  "small": "task7_seed107001_agent_fail.npz",
+  "why": [
+   "all_fail:107001"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107000,
+  "steer": "agent",
+  "seed": 107002,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107002_agent_fail.mp4",
+  "small": "task7_seed107002_agent_fail.npz",
+  "why": [
+   "all_fail:107001"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107000,
+  "steer": "agent",
+  "seed": 107003,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107003_agent_fail.mp4",
+  "small": "task7_seed107003_agent_fail.npz",
+  "why": [
+   "all_fail:107001"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107004,
+  "steer": "agent",
+  "seed": 107004,
+  "success": true,
+  "steps": 170,
+  "file": "task7_seed107004_agent_success.mp4",
+  "small": "task7_seed107004_agent_success.npz",
+  "why": [
+   "all_fail:107006"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107004,
+  "steer": "agent",
+  "seed": 107005,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107005_agent_fail.mp4",
+  "small": "task7_seed107005_agent_fail.npz",
+  "why": [
+   "all_fail:107006"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107004,
+  "steer": "agent",
+  "seed": 107006,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107006_agent_fail.mp4",
+  "small": "task7_seed107006_agent_fail.npz",
+  "why": [
+   "all_fail:107006"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107004,
+  "steer": "agent",
+  "seed": 107007,
+  "success": true,
+  "steps": 124,
+  "file": "task7_seed107007_agent_success.mp4",
+  "small": "task7_seed107007_agent_success.npz",
+  "why": [
+   "all_fail:107006"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107008,
+  "steer": "agent",
+  "seed": 107008,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107008_agent_fail.mp4",
+  "small": "task7_seed107008_agent_fail.npz",
+  "why": [
+   "all_fail:107010"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107008,
+  "steer": "agent",
+  "seed": 107009,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107009_agent_fail.mp4",
+  "small": "task7_seed107009_agent_fail.npz",
+  "why": [
+   "all_fail:107010"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107008,
+  "steer": "agent",
+  "seed": 107010,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107010_agent_fail.mp4",
+  "small": "task7_seed107010_agent_fail.npz",
+  "why": [
+   "all_fail:107010"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107008,
+  "steer": "agent",
+  "seed": 107011,
+  "success": true,
+  "steps": 122,
+  "file": "task7_seed107011_agent_success.mp4",
+  "small": "task7_seed107011_agent_success.npz",
+  "why": [
+   "all_fail:107010"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107012,
+  "steer": "agent",
+  "seed": 107012,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107012_agent_fail.mp4",
+  "small": "task7_seed107012_agent_fail.npz",
+  "why": [
+   "all_fail:107013"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107012,
+  "steer": "agent",
+  "seed": 107013,
+  "success": false,
+  "steps": 280,
+  "file": "task7_seed107013_agent_fail.mp4",
+  "small": "task7_seed107013_agent_fail.npz",
+  "why": [
+   "all_fail:107013"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107012,
+  "steer": "agent",
+  "seed": 107014,
+  "success": true,
+  "steps": 128,
+  "file": "task7_seed107014_agent_success.mp4",
+  "small": "task7_seed107014_agent_success.npz",
+  "why": [
+   "all_fail:107013"
+  ]
+ },
+ {
+  "task": 7,
+  "batch_start": 107012,
+  "steer": "agent",
+  "seed": 107015,
+  "success": true,
+  "steps": 129,
+  "file": "task7_seed107015_agent_success.mp4",
+  "small": "task7_seed107015_agent_success.npz",
+  "why": [
+   "all_fail:107013"
+  ]
+ },
+ {
+  "task": 8,
+  "batch_start": 108000,
+  "steer": "agent",
+  "seed": 108000,
+  "success": true,
+  "steps": 156,
+  "file": "task8_seed108000_agent_success.mp4",
+  "small": "task8_seed108000_agent_success.npz",
+  "why": [
+   "success:108000"
+  ]
+ },
+ {
+  "task": 8,
+  "batch_start": 108000,
+  "steer": "agent",
+  "seed": 108001,
+  "success": true,
+  "steps": 155,
+  "file": "task8_seed108001_agent_success.mp4",
+  "small": "task8_seed108001_agent_success.npz",
+  "why": [
+   "success:108000"
+  ]
+ },
+ {
+  "task": 8,
+  "batch_start": 108000,
+  "steer": "agent",
+  "seed": 108002,
+  "success": true,
+  "steps": 154,
+  "file": "task8_seed108002_agent_success.mp4",
+  "small": "task8_seed108002_agent_success.npz",
+  "why": [
+   "success:108000"
+  ]
+ },
+ {
+  "task": 8,
+  "batch_start": 108000,
+  "steer": "agent",
+  "seed": 108003,
+  "success": true,
+  "steps": 153,
+  "file": "task8_seed108003_agent_success.mp4",
+  "small": "task8_seed108003_agent_success.npz",
+  "why": [
+   "success:108000"
+  ]
+ },
+ {
+  "task": 9,
+  "batch_start": 109000,
+  "steer": "agent",
+  "seed": 109000,
+  "success": false,
+  "steps": 280,
+  "file": "task9_seed109000_agent_fail.mp4",
+  "small": "task9_seed109000_agent_fail.npz",
+  "why": [
+   "all_fail:109003"
+  ]
+ },
+ {
+  "task": 9,
+  "batch_start": 109000,
+  "steer": "agent",
+  "seed": 109001,
+  "success": false,
+  "steps": 280,
+  "file": "task9_seed109001_agent_fail.mp4",
+  "small": "task9_seed109001_agent_fail.npz",
+  "why": [
+   "all_fail:109003"
+  ]
+ },
+ {
+  "task": 9,
+  "batch_start": 109000,
+  "steer": "agent",
+  "seed": 109002,
+  "success": true,
+  "steps": 127,
+  "file": "task9_seed109002_agent_success.mp4",
+  "small": "task9_seed109002_agent_success.npz",
+  "why": [
+   "all_fail:109003"
+  ]
+ },
+ {
+  "task": 9,
+  "batch_start": 109000,
+  "steer": "agent",
+  "seed": 109003,
+  "success": false,
+  "steps": 280,
+  "file": "task9_seed109003_agent_fail.mp4",
+  "small": "task9_seed109003_agent_fail.npz",
+  "why": [
+   "all_fail:109003"
+  ]
+ }
+]

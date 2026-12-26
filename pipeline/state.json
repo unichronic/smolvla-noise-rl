@@ -3,19 +3,7 @@
   "paused": false,
   "pause_reason": "",
   "queue": [],
-  "current": {
-    "stage": "videos",
-    "segment": 0,
-    "retry": 0,
-    "kernel": "unichron/vla-rl-r2-videos-s0",
-    "sources": [
-      "unichron/vla-rl-r2-sft-s2",
-      "unichron/vla-rl-r2-dsrl-s5"
-    ],
-    "pushed_at": 1798271232.9510815,
-    "budget_hours": 4.0,
-    "code": "11c90e45c393adb0"
-  },
+  "current": null,
   "done": {
     "smoke": {
       "kernel": "unichron/vla-rl-r1-smoke-s0-t2",
@@ -121,6 +109,16 @@
           0.5663157405897017,
           0.6985958378123518
         ]
+      }
+    },
+    "videos": {
+      "kernel": "unichron/vla-rl-r2-videos-s0",
+      "finished_at": "2026-12-26 14:50 UTC",
+      "segments": 1,
+      "metrics": {
+        "clips": 56,
+        "successes": 27,
+        "exit": 0
       }
     }
   },
@@ -345,6 +343,10 @@
     {
       "t": "2026-12-26 07:47 UTC",
       "msg": "Started videos segment 0 on Kaggle (unichron/vla-rl-r2-videos-s0, up to 4.0 h)."
+    },
+    {
+      "t": "2026-12-26 14:50 UTC",
+      "msg": "Finished videos: {\"clips\": 56, \"successes\": 27, \"exit\": 0}"
     }
   ]
 }

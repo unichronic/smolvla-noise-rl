@@ -1,6 +1,6 @@
 # Results
 
-Updated 2026-12-26 07:47 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
+Updated 2026-12-26 14:50 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 | Policy | Success rate |
 |---|---|
@@ -11,7 +11,6 @@ Updated 2026-12-26 07:47 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 
 ## Pipeline log
 
-- 2026-12-19 18:03 UTC: Started dsrl segment 3 on Kaggle (unichron/vla-rl-r2-dsrl-s3, up to 11.0 h).
 - 2026-12-19 20:11 UTC: dsrl segment 3 ended at {"iteration": 18, "target_iterations": 400, "last_eval": null}; continuing.
 - 2026-12-19 20:11 UTC: Started dsrl segment 4 on Kaggle (unichron/vla-rl-r2-dsrl-s4, up to 11.0 h).
 - 2026-12-20 08:41 UTC: dsrl segment 4 ended at {"iteration": 146, "target_iterations": 200, "last_eval": {"iteration": 100, "eval_success": 0.68, "ci95": [0.5833719774632081, 0.7633098918454312]}}; continuing.
@@ -26,3 +25,4 @@ Updated 2026-12-26 07:47 UTC. Suite: LIBERO-Object, fixed evaluation seeds.
 - 2026-12-26 01:35 UTC: Started final_eval_more segment 0 on Kaggle (unichron/vla-rl-r2-final-eval-more-s0, up to 7.0 h).
 - 2026-12-26 07:47 UTC: Finished final_eval_more: {"success_rate": 0.635, "ci95": [0.5663157405897017, 0.6985958378123518]}
 - 2026-12-26 07:47 UTC: Started videos segment 0 on Kaggle (unichron/vla-rl-r2-videos-s0, up to 4.0 h).
+- 2026-12-26 14:50 UTC: Finished videos: {"clips": 56, "successes": 27, "exit": 0}

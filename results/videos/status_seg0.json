@@ -1,0 +1,13 @@
+{
+  "stage": "videos",
+  "segment": 0,
+  "started": 1798278165.501633,
+  "finished": true,
+  "metrics": {
+    "clips": 56,
+    "successes": 27,
+    "exit": 0
+  },
+  "ok": true,
+  "hours": 0.92
+}

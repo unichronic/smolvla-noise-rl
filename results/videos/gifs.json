@@ -1,0 +1,55 @@
+[
+ {
+  "gif": "contrast.gif",
+  "task": 2,
+  "seed": 102005,
+  "sft": false,
+  "rl": true
+ },
+ {
+  "gif": "successes.gif",
+  "clips": [
+   [
+    0,
+    100000
+   ],
+   [
+    2,
+    102004
+   ],
+   [
+    3,
+    103008
+   ],
+   [
+    4,
+    104016
+   ]
+  ]
+ },
+ {
+  "gif": "shared_failures.gif",
+  "clips": [
+   [
+    7,
+    107001,
+    false
+   ],
+   [
+    9,
+    109003,
+    false
+   ],
+   [
+    3,
+    103009,
+    false
+   ],
+   [
+    5,
+    105013,
+    false
+   ]
+  ]
+ }
+]
