@@ -50,7 +50,9 @@ def grid(clips: list[np.ndarray], cols: int) -> np.ndarray:
 
 
 def save_gif(path: Path, frames: np.ndarray, fps: float, hold_s: float = 1.0) -> None:
-    ims = [Image.fromarray(f) for f in frames]
+    # A shared 96-colour palette keeps a 2 x 2 GIF under about 2 MB.
+    pal = Image.fromarray(np.concatenate(list(frames[:: max(1, len(frames) // 8)]), axis=0)).quantize(colors=96)
+    ims = [Image.fromarray(f).quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     ims += [ims[-1]] * int(hold_s * fps)  # pause on the outcome before looping
     ims[0].save(path, save_all=True, append_images=ims[1:], duration=int(1000 / fps), loop=0, optimize=True)
 

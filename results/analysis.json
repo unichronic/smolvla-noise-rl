@@ -29,6 +29,16 @@
         0.6698229773344888,
         0.7913193998839003
       ]
+    },
+    "rl_more": {
+      "label": "SFT + DSRL, 348 rounds",
+      "successes": 127,
+      "n": 200,
+      "rate": 0.635,
+      "ci95": [
+        0.5663157405897017,
+        0.6985958378123518
+      ]
     }
   },
   "per_task": [
@@ -38,6 +48,7 @@
       "released": 16,
       "sft": 20,
       "rl200": 19,
+      "rl_more": 18,
       "fixed_by_rl": 0,
       "broken_by_rl": 1,
       "failed_by_all": 0
@@ -48,6 +59,7 @@
       "released": 17,
       "sft": 14,
       "rl200": 19,
+      "rl_more": 11,
       "fixed_by_rl": 6,
       "broken_by_rl": 1,
       "failed_by_all": 0
@@ -58,6 +70,7 @@
       "released": 19,
       "sft": 7,
       "rl200": 17,
+      "rl_more": 19,
       "fixed_by_rl": 10,
       "broken_by_rl": 0,
       "failed_by_all": 0
@@ -68,6 +81,7 @@
       "released": 15,
       "sft": 1,
       "rl200": 5,
+      "rl_more": 1,
       "fixed_by_rl": 4,
       "broken_by_rl": 0,
       "failed_by_all": 5
@@ -78,9 +92,10 @@
       "released": 13,
       "sft": 16,
       "rl200": 15,
+      "rl_more": 18,
       "fixed_by_rl": 1,
       "broken_by_rl": 2,
-      "failed_by_all": 1
+      "failed_by_all": 0
     },
     {
       "task": 5,
@@ -88,9 +103,10 @@
       "released": 16,
       "sft": 10,
       "rl200": 14,
+      "rl_more": 10,
       "fixed_by_rl": 4,
       "broken_by_rl": 0,
-      "failed_by_all": 1
+      "failed_by_all": 0
     },
     {
       "task": 6,
@@ -98,6 +114,7 @@
       "released": 17,
       "sft": 18,
       "rl200": 18,
+      "rl_more": 18,
       "fixed_by_rl": 1,
       "broken_by_rl": 1,
       "failed_by_all": 0
@@ -108,6 +125,7 @@
       "released": 9,
       "sft": 8,
       "rl200": 8,
+      "rl_more": 0,
       "fixed_by_rl": 2,
       "broken_by_rl": 2,
       "failed_by_all": 4
@@ -118,6 +136,7 @@
       "released": 17,
       "sft": 19,
       "rl200": 20,
+      "rl_more": 20,
       "fixed_by_rl": 1,
       "broken_by_rl": 0,
       "failed_by_all": 0
@@ -128,6 +147,7 @@
       "released": 16,
       "sft": 12,
       "rl200": 12,
+      "rl_more": 12,
       "fixed_by_rl": 1,
       "broken_by_rl": 1,
       "failed_by_all": 1
@@ -139,6 +159,11 @@
       "only_rl200": 30,
       "mcnemar_p": 0.0004719867429230362
     },
+    "sft_vs_rl_more": {
+      "only_sft": 27,
+      "only_rl_more": 29,
+      "mcnemar_p": 0.8938530948350217
+    },
     "rl200_vs_released": {
       "only_rl200": 30,
       "only_released": 38,
@@ -149,6 +174,7 @@
     "released": 79,
     "sft": 58,
     "rl200": 74,
+    "rl_more": 63,
     "rl100": 68,
     "rl300": 66,
     "n": 100

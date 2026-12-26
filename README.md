@@ -2,7 +2,11 @@
 
 Fine-tune [SmolVLA](https://huggingface.co/lerobot/smolvla_base) (450M) on a few LIBERO demos, then improve it with reinforcement learning, without touching the VLA's weights. Everything runs on free Kaggle T4 GPUs, started and resumed automatically by GitHub Actions.
 
-**Result:** on LIBERO-Object, 200 rounds of noise-steering RL took a 5-demo SmolVLA policy from 62.5% to 73.5% success on the same 200 episodes (paired McNemar p = 0.0005), without changing any VLA weight. The released model trained on all demos scores 77.5%. Full write-up and per-task failure analysis: [`docs/RESULTS.md`](docs/RESULTS.md). Live pipeline status: [`results/SUMMARY.md`](results/SUMMARY.md).
+**Result:** on LIBERO-Object, 200 rounds of noise-steering RL took a 5-demo SmolVLA policy from 62.5% to 73.5% success on the same 200 episodes (paired McNemar p = 0.0005), without changing any VLA weight. The released model trained on all demos scores 77.5%. Training on to 348 rounds dropped it back to 63.5%, so the 200-round agent is the one to keep. In the replayed failures, the robot misses the grasp, carries an empty gripper to the basket and never retries.
+
+![Same scene: the fine-tune alone (left) and with the RL agent choosing the noise (right)](results/videos/contrast.gif)
+
+Full write-up, per-task tables, failure videos and limitations: [`docs/RESULTS.md`](docs/RESULTS.md). Live pipeline status: [`results/SUMMARY.md`](results/SUMMARY.md).
 
 ## The idea
 
@@ -84,4 +88,4 @@ Tests (CPU only): `pip install -r requirements-dev.txt && pytest tests`.
 
 ## Status
 
-The 200-round run is done and written up in [`docs/RESULTS.md`](docs/RESULTS.md). A longer run reached 348 rounds before the weekly GPU quota ran out; its evaluation starts automatically after the quota resets, followed by the video replays.
+Done. Every stage has run: baseline, fine-tune, RL to 200 rounds and on to 348, all evaluations, and the video replays. Results are in [`docs/RESULTS.md`](docs/RESULTS.md).

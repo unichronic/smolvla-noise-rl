@@ -22,7 +22,7 @@ POLICIES = [  # key, label, file (200 episodes each, same seeds)
     ("released", "Released SmolVLA-LIBERO", "baseline/baseline.json"),
     ("sft", "5-demo SFT", "eval_sft/eval_sft.json"),
     ("rl200", "SFT + DSRL, 200 rounds", "final_eval/final_eval.json"),
-    ("rl_more", "SFT + DSRL, more rounds", "final_eval_more/final_eval_more.json"),
+    ("rl_more", "SFT + DSRL, 348 rounds", "final_eval_more/final_eval_more.json"),
 ]
 CHECKPOINTS = [("rl100", "dsrl/eval_it100.json"), ("rl300", "dsrl_more/eval_it300.json")]  # 10 episodes per task
 
